@@ -1,0 +1,200 @@
+/* 机场搜索2027 · Global Base & Accessibility Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--ss27-font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--ss27-ink-body);
+  background: var(--ss27-canvas);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ss27-canvas);
+  color: var(--ss27-ink-body);
+  overflow-x: clip;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--ss27-cobalt);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ss27-cobalt-hover);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: none;
+  box-shadow: var(--ss27-shadow-focus);
+  border-radius: var(--ss27-radius-xs);
+}
+
+h1, h2, h3, h4 {
+  color: var(--ss27-ink-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  margin: 0 0 0.6em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  margin-top: 1.6em;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  margin-top: 1.3em;
+}
+
+p {
+  margin: 0 0 1em;
+  overflow-wrap: anywhere;
+}
+
+ul, ol {
+  margin: 0 0 1em;
+  padding-left: 1.35em;
+}
+
+li {
+  margin-bottom: 0.4em;
+  overflow-wrap: anywhere;
+}
+
+code, pre, .ss27-mono {
+  font-family: var(--ss27-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-size: 0.88em;
+  background: var(--ss27-band);
+  color: var(--ss27-navy);
+  padding: 0.12em 0.4em;
+  border-radius: var(--ss27-radius-xs);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Narrow-screen 320px overflow protection */
+.ss27-prose,
+.ss27-answer-box,
+.ss27-faq-answer,
+.ss27-table-cell-wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ss27-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--ss27-navy);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ss27-skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.ss27-container {
+  width: 100%;
+  max-width: var(--ss27-container);
+  margin-inline: auto;
+  padding-inline: var(--ss27-gutter);
+}
+
+.ss27-container-narrow {
+  width: 100%;
+  max-width: var(--ss27-container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--ss27-gutter);
+}
+
+.ss27-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ss27-band {
+  background: var(--ss27-band);
+  border-block: 1px solid var(--ss27-line);
+}
+
+.ss27-section {
+  padding-block: clamp(28px, 4.5vw, 52px);
+}
+
+.ss27-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ss27-line-dark);
+}
+
+.ss27-section-head h2 {
+  margin: 0;
+  font-size: clamp(1.18rem, 2vw, 1.45rem);
+}
+
+.ss27-section-note {
+  font-size: 0.88rem;
+  color: var(--ss27-ink-muted);
+  margin: 0;
+}
+
+.ss27-section-more {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

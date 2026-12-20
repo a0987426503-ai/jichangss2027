@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import BrandTable from '@/components/BrandTable.astro';
+import { SITE } from '@/data/site';
+import { allBrands } from '@/lib/data';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2027 核心机场综合参考排行榜（20 家）',
+  numberOfItems: allBrands.length,
+  itemListElement: allBrands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`
+  }))
+};
+---
+<BaseLayout
+  title="2027 核心机场综合参考排行榜（20 家）"
+  description="按统一字段展示 20 家核心机场品牌的业务参考顺位、协议标注、月付/年付入门参考价与优惠码，支持按周期与协议筛选。"
+  canonicalPath="/rankings/"
+  jsonLd={schema}
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '排行榜' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <h1>综合参考排行榜</h1>
+      <p class="ss27-section-note" style="margin-bottom:16px;">
+        按统一栏位汇总全部 {allBrands.length} 家现役对象，支持依计费档期、传输协议与折扣字样即时过滤。
+      </p>
+
+      <div class="ss27-note-box">
+        <strong>顺位来源披露：</strong>
+        前三位（环球梯、大佬云、云界线）以及第 7 至 9 位（闪跃、极连云、光速云）依据既定业务约定固定排布；中段 4 至 6 位（榴莲云、神行加速、闪电鼠）及后段十一位均在首次建库时由加密抽签一次性排定并冻结，刷新网页不会跳序。该次序并非测速分值或低价榜；想纯看折算单价请前往 <a href="/plans/">套餐折算表</a>。
+      </div>
+
+      <BrandTable brands={allBrands} showFilters={true} tableId="full-rank-table" />
+
+      <div class="ss27-note-box" style="margin-top:20px;">
+        <strong>实测与推广界线：</strong>
+        每家卡片里的速率、延迟与流媒体可用状态当前均如实标作“未独立测试”。{SITE.affiliateDisclosure}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

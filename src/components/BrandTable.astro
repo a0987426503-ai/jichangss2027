@@ -1,0 +1,207 @@
+---
+import type { Brand } from '@/data/schema';
+import {
+  getLowestMonthlyPlan,
+  getLowestAnnualPlan,
+  getPlansByBrand,
+  formatPrice,
+  formatUnitCost
+} from '@/lib/data';
+
+interface Props {
+  brands: Brand[];
+  showFilters?: boolean;
+  tableId?: string;
+}
+
+const { brands, showFilters = false, tableId = 'ss27-rank-table' } = Astro.props;
+
+const rows = brands.map((b) => {
+  const bPlans = getPlansByBrand(b.slug);
+  const lowM = getLowestMonthlyPlan(b.slug);
+  const lowA = getLowestAnnualPlan(b.slug);
+  const hasOnetime = bPlans.some((p) => p.cycle === 'onetime');
+  return {
+    brand: b,
+    planCount: bPlans.length,
+    lowM,
+    lowA,
+    hasOnetime,
+    hasCoupon: Boolean(b.couponCode),
+    protoAttr: b.protocols.join(',').toLowerCase(),
+    cycleAttr: [
+      lowM ? 'monthly' : '',
+      lowA ? 'annual' : '',
+      hasOnetime ? 'onetime' : ''
+    ].filter(Boolean).join(',')
+  };
+});
+---
+{showFilters && (
+  <div class="ss27-controls" data-rank-controls={tableId}>
+    <div class="ss27-control-group">
+      <label class="ss27-control-label" for={`${tableId}-cycle`}>周期筛选</label>
+      <select class="ss27-select" id={`${tableId}-cycle`} data-filter="cycle">
+        <option value="all">全部周期</option>
+        <option value="monthly">含月付档位</option>
+        <option value="annual">含年付/年度总量</option>
+        <option value="onetime">含不限时流量包</option>
+      </select>
+    </div>
+    <div class="ss27-control-group">
+      <label class="ss27-control-label" for={`${tableId}-proto`}>协议</label>
+      <select class="ss27-select" id={`${tableId}-proto`} data-filter="proto">
+        <option value="all">全部协议</option>
+        <option value="vless">VLESS</option>
+        <option value="trojan">Trojan</option>
+      </select>
+    </div>
+    <div class="ss27-control-group">
+      <label class="ss27-control-label" for={`${tableId}-coupon`}>优惠码</label>
+      <select class="ss27-select" id={`${tableId}-coupon`} data-filter="coupon">
+        <option value="all">全部</option>
+        <option value="yes">有参考优惠码</option>
+      </select>
+    </div>
+    <span class="ss27-section-note" data-rank-count={tableId}>显示 {rows.length} 家品牌</span>
+  </div>
+)}
+
+<div class="ss27-table-wrap ss27-rank-table-desktop">
+  <table class="ss27-table" id={tableId}>
+    <thead>
+      <tr>
+        <th scope="col">顺位</th>
+        <th scope="col">品牌</th>
+        <th scope="col">线路 / 协议</th>
+        <th scope="col">月付入门参考</th>
+        <th scope="col">年付参考</th>
+        <th scope="col">档位数</th>
+        <th scope="col">参考优惠码</th>
+        <th scope="col">档案</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr
+          data-cycle={r.cycleAttr}
+          data-proto={r.protoAttr}
+          data-coupon={r.hasCoupon ? 'yes' : 'no'}
+        >
+          <td>
+            <span class="ss27-rank-num" data-rank={r.brand.rank}>{String(r.brand.rank).padStart(2, '0')}</span>
+          </td>
+          <td class="ss27-brand-name-cell">
+            <a href={`/brands/${r.brand.slug}/`}>{r.brand.name}</a>
+          </td>
+          <td>
+            <span>{r.brand.lineType}</span>
+            <span class="ss27-price-sub">{r.brand.protocols.join(' / ')}</span>
+          </td>
+          <td>
+            {r.lowM ? (
+              <>
+                <span class="ss27-price-val">{formatPrice(r.lowM.priceCny)}</span>
+                <span class="ss27-price-sub">{r.lowM.quotaGb}GB · {formatUnitCost(r.lowM.unitCostCnyPerGb)}</span>
+              </>
+            ) : (
+              <span class="ss27-section-note">无月付记录</span>
+            )}
+          </td>
+          <td>
+            {r.lowA ? (
+              <>
+                <span class="ss27-price-val">{formatPrice(r.lowA.priceCny)}</span>
+                <span class="ss27-price-sub">{r.lowA.quotaRule === 'annual_pool' ? `年总量 ${r.lowA.quotaGb}GB` : `${r.lowA.quotaGb}GB/月`}</span>
+              </>
+            ) : (
+              <span class="ss27-section-note">无年付记录</span>
+            )}
+          </td>
+          <td class="ss27-mono">{r.planCount}</td>
+          <td>
+            {r.brand.couponCode ? (
+              <span class="ss27-coupon-code">{r.brand.couponCode}</span>
+            ) : (
+              <span class="ss27-section-note">未公开</span>
+            )}
+          </td>
+          <td>
+            <a class="ss27-btn ss27-btn-sm" href={`/brands/${r.brand.slug}/`}>查看档案</a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<div class="ss27-rank-cards-mobile" data-rank-mobile={tableId}>
+  {rows.map((r) => (
+    <article
+      class="ss27-catalog-card"
+      data-cycle={r.cycleAttr}
+      data-proto={r.protoAttr}
+      data-coupon={r.hasCoupon ? 'yes' : 'no'}
+    >
+      <span class="ss27-catalog-idx" data-rank={r.brand.rank}>{String(r.brand.rank).padStart(2, '0')}</span>
+      <div>
+        <h3 class="ss27-card-title" style="margin:0;">
+          <a href={`/brands/${r.brand.slug}/`}>{r.brand.name}</a>
+        </h3>
+        <div class="ss27-catalog-meta">
+          <span class="ss27-tag">{r.brand.protocols.join(' / ')}</span>
+          <span class="ss27-tag">{r.planCount} 档参考</span>
+          {r.brand.couponCode && <span class="ss27-tag ss27-tag-jade">码 {r.brand.couponCode}</span>}
+        </div>
+        <div class="ss27-catalog-foot">
+          <span class="ss27-price-val">
+            {r.lowM ? `月付 ${formatPrice(r.lowM.priceCny)}/${r.lowM.quotaGb}GB` : r.lowA ? `年付 ${formatPrice(r.lowA.priceCny)}` : '详见档案'}
+          </span>
+          <a class="ss27-btn ss27-btn-sm" href={`/brands/${r.brand.slug}/`}>查看档案</a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+{showFilters && (
+  <script is:inline define:vars={{ tableId }}>
+    (() => {
+      const ctrl = document.querySelector(`[data-rank-controls="${tableId}"]`);
+      const table = document.getElementById(tableId);
+      const mobile = document.querySelector(`[data-rank-mobile="${tableId}"]`);
+      const countEl = document.querySelector(`[data-rank-count="${tableId}"]`);
+      if (!ctrl || !table || !mobile) return;
+      const cycleSel = ctrl.querySelector('[data-filter="cycle"]');
+      const protoSel = ctrl.querySelector('[data-filter="proto"]');
+      const couponSel = ctrl.querySelector('[data-filter="coupon"]');
+
+      const apply = () => {
+        const c = cycleSel.value;
+        const p = protoSel.value;
+        const k = couponSel.value;
+        let visible = 0;
+        const match = (el) => {
+          const cycles = (el.getAttribute('data-cycle') || '').split(',');
+          const protos = (el.getAttribute('data-proto') || '').split(',');
+          const hasC = el.getAttribute('data-coupon');
+          return (c === 'all' || cycles.includes(c)) &&
+                 (p === 'all' || protos.includes(p)) &&
+                 (k === 'all' || hasC === k);
+        };
+        table.querySelectorAll('tbody tr').forEach((tr) => {
+          const ok = match(tr);
+          tr.style.display = ok ? '' : 'none';
+          if (ok) visible++;
+        });
+        mobile.querySelectorAll('article').forEach((card) => {
+          card.style.display = match(card) ? '' : 'none';
+        });
+        if (countEl) countEl.textContent = `显示 ${visible} 家品牌`;
+      };
+      cycleSel.addEventListener('change', apply);
+      protoSel.addEventListener('change', apply);
+      couponSel.addEventListener('change', apply);
+    })();
+  </script>
+)}

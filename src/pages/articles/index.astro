@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+import { allGuides, articlePlan, publishedArticles } from '@/lib/data';
+import indexSummariesRaw from '@/data/articles-index-summaries.json';
+
+const indexSummaries = indexSummariesRaw as Record<string, string>;
+
+const pillarCounts = articlePlan.reduce<Record<string, { total: number; published: number }>>((acc, item) => {
+  if (!acc[item.pillar]) acc[item.pillar] = { total: 0, published: 0 };
+  acc[item.pillar].total += 1;
+  if (item.status === 'published') acc[item.pillar].published += 1;
+  return acc;
+}, {});
+
+const pillarLabels: Record<string, string> = {
+  'brand-review': '品牌深度档案',
+  comparison: '品牌横向对比',
+  pricing: '价格与套餐口径',
+  'client-guide': '客户端配置教程',
+  'protocol-line': '线路与协议百科',
+  scenario: '使用场景决策',
+  troubleshooting: '连接故障排查',
+  'risk-guide': '风险与避坑指南'
+};
+
+const remainingCount = articlePlan.filter((x) => x.status === 'planned').length;
+---
+<BaseLayout
+  title="深度教程与排障文章总览"
+  description={`汇总机场搜索2027 已发布的 ${publishedArticles.length} 篇文章、${allGuides.length} 篇参考手册及 ${articlePlan.length} 篇内容规划进度。`}
+  canonicalPath="/articles/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '知识与排障' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <h1>深度教程与排障文章总览</h1>
+      <p class="ss27-section-note" style="margin-bottom:20px;">
+        本站目前已发布 <strong>{publishedArticles.length}</strong> 篇独立稿件（总目标 {articlePlan.length} 篇，待编撰 {remainingCount} 篇）与 <strong>{allGuides.length}</strong> 篇入门手册。
+      </p>
+
+      <h2>全部已上线稿件（{publishedArticles.length} 篇）</h2>
+      <div class="ss27-grid-2" style="margin-bottom:28px;">
+        {publishedArticles.map((a) => (
+          <article class="ss27-card">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="ss27-tag ss27-tag-jade">#{String(a.id).padStart(3, '0')}</span>
+              <span class="ss27-tag">{a.datePublished}</span>
+            </div>
+            <h3 class="ss27-card-title" style="margin:0;">
+              <a href={`/articles/${a.slug}/`}>{a.title}</a>
+            </h3>
+            <p class="ss27-card-desc">{indexSummaries[String(a.id)] ?? a.description}</p>
+            <a class="ss27-section-more" href={`/articles/${a.slug}/`}>阅读正文 →</a>
+          </article>
+        ))}
+      </div>
+
+      <h2>常驻参考手册（{allGuides.length} 篇）</h2>
+      <div class="ss27-grid-3" style="margin-bottom:28px;">
+        {allGuides.map((g) => (
+          <article class="ss27-card">
+            <div><span class="ss27-tag">{g.categoryLabel}</span></div>
+            <h3 class="ss27-card-title" style="margin:0;">
+              <a href={`/${g.category}/${g.slug}/`}>{g.title}</a>
+            </h3>
+            <p class="ss27-card-desc">{g.description}</p>
+            <a class="ss27-section-more" href={`/${g.category}/${g.slug}/`}>前往手册 →</a>
+          </article>
+        ))}
+      </div>
+
+      <h2>200 篇内容总规划与批次进度</h2>
+      <div class="ss27-grid-4" style="margin-bottom:20px;">
+        {SITE.articleGoal.batches.map((b) => {
+          const pubInBatch = articlePlan.filter((x) => x.batch === b.id && x.status === 'published').length;
+          return (
+            <div class="ss27-spec-cell">
+              <div class="ss27-spec-label">{b.label}（{b.id}）</div>
+              <div class="ss27-spec-value ss27-mono">{pubInBatch} / {b.count} 篇</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="ss27-table-wrap">
+        <table class="ss27-table">
+          <thead>
+            <tr>
+              <th scope="col">主题方向</th>
+              <th scope="col">上线 / 规划</th>
+              <th scope="col">配套 FAQ</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(pillarCounts).map(([key, val]) => (
+              <tr>
+                <td class="ss27-brand-name-cell">{pillarLabels[key] ?? key}</td>
+                <td class="ss27-mono">{val.published} / {val.total}</td>
+                <td class="ss27-mono">10 条（≥50 字）</td>
+                <td>
+                  <span class={`ss27-tag ${val.published === val.total ? 'ss27-tag-jade' : ''}`}>
+                    {val.published === val.total ? '本类已完成' : val.published > 0 ? '部分发布' : '规划待生产'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

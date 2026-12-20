@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="页面未找到（404）"
+  description="请求的页面路径不存在，请返回首页或使用站内搜索查找目标品牌档案与教程。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="ss27-section">
+    <div class="ss27-container-narrow" style="text-align:center; padding-block:36px;">
+      <p class="ss27-mono" style="font-size:2.4rem; font-weight:800; color:var(--ss27-navy); margin:0 0 8px;">404</p>
+      <h1>未找到对应页面</h1>
+      <p class="ss27-hero-lead">您访问的地址可能已移动、拼写有误或尚处于后续内容规划中。</p>
+      <div class="ss27-hero-shortcuts">
+        <a class="ss27-btn ss27-btn-primary" href="/">返回首页</a>
+        <a class="ss27-btn" href="/rankings/">查看排行榜</a>
+        <a class="ss27-btn" href="/search/">站内搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

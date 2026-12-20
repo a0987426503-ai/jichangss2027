@@ -1,0 +1,99 @@
+---
+import { getAllSearchIndexItems } from '@/lib/data';
+
+interface Props {
+  placeholder?: string;
+  inputId?: string;
+}
+
+const {
+  placeholder = '输入品牌名、协议（VLESS/Trojan）、优惠码或客户端名称…',
+  inputId = 'ss27-home-search-input'
+} = Astro.props;
+
+const items = getAllSearchIndexItems();
+const indexJson = JSON.stringify(items);
+---
+<div class="ss27-search-widget" data-search-widget>
+  <form class="ss27-search-form" action="/search/" method="get" role="search">
+    <label class="ss27-sr-only" for={inputId}>站内检索</label>
+    <input
+      id={inputId}
+      class="ss27-search-input"
+      type="search"
+      name="q"
+      autocomplete="off"
+      placeholder={placeholder}
+      aria-autocomplete="list"
+      aria-controls={`${inputId}-listbox`}
+    />
+    <button class="ss27-search-submit" type="submit">检索</button>
+  </form>
+  <div
+    class="ss27-search-results"
+    id={`${inputId}-listbox`}
+    role="listbox"
+    aria-label="即时匹配结果"
+    data-open="false"
+  ></div>
+  <script type="application/json" data-search-index set:html={indexJson} />
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-search-widget]').forEach((widget) => {
+      const input = widget.querySelector('input[type="search"]');
+      const box = widget.querySelector('.ss27-search-results');
+      const raw = widget.querySelector('[data-search-index]');
+      if (!input || !box || !raw) return;
+      let data = [];
+      try { data = JSON.parse(raw.textContent || '[]'); } catch { data = []; }
+
+      const render = (q) => {
+        const kw = q.trim().toLowerCase();
+        box.innerHTML = '';
+        if (!kw) {
+          box.setAttribute('data-open', 'false');
+          return;
+        }
+        const hits = data
+          .filter((item) =>
+            (item.title + ' ' + item.type + ' ' + item.meta).toLowerCase().includes(kw)
+          )
+          .slice(0, 8);
+        if (!hits.length) {
+          const empty = document.createElement('div');
+          empty.className = 'ss27-search-result-item';
+          empty.textContent = '未在即时索引中匹配到条目，可按回车前往全文搜索页。';
+          box.appendChild(empty);
+          box.setAttribute('data-open', 'true');
+          return;
+        }
+        hits.forEach((item) => {
+          const a = document.createElement('a');
+          a.className = 'ss27-search-result-item';
+          a.href = item.url;
+          a.setAttribute('role', 'option');
+
+          const left = document.createElement('span');
+          left.textContent = item.title;
+
+          const badge = document.createElement('span');
+          badge.className = 'ss27-search-result-type';
+          badge.textContent = item.type;
+
+          a.appendChild(left);
+          a.appendChild(badge);
+          box.appendChild(a);
+        });
+        box.setAttribute('data-open', 'true');
+      };
+
+      input.addEventListener('input', () => render(input.value));
+      input.addEventListener('focus', () => { if (input.value.trim()) render(input.value); });
+      document.addEventListener('click', (e) => {
+        if (!widget.contains(e.target)) box.setAttribute('data-open', 'false');
+      });
+    });
+  })();
+</script>

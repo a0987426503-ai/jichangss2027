@@ -1,0 +1,210 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FaqList from '@/components/FaqList.astro';
+import { SITE } from '@/data/site';
+import {
+  allBrands,
+  getPlansByBrand,
+  getBrandFaqs,
+  publishedArticles,
+  formatCycleLabel,
+  formatPrice,
+  formatUnitCost,
+  formatRankRuleLabel
+} from '@/lib/data';
+
+export function getStaticPaths() {
+  return allBrands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+const { brand } = Astro.props;
+const bPlans = getPlansByBrand(brand.slug);
+const bFaqs = getBrandFaqs(brand.slug);
+const brandArticle = publishedArticles.find((a) => a.brandSlug === brand.slug);
+const prevBrand = allBrands.find((x) => x.rank === brand.rank - 1);
+const nextBrand = allBrands.find((x) => x.rank === brand.rank + 1);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${brand.name} 参数档案与参考套餐`,
+  url: `${SITE.domain}/brands/${brand.slug}/`,
+  description: brand.summary,
+  inLanguage: SITE.language,
+  about: {
+    '@type': 'Service',
+    name: brand.name,
+    category: '网络代理订阅服务（参考档案）'
+  }
+};
+---
+<BaseLayout
+  title={`${brand.name} 参数档案与参考套餐（第 ${brand.rank} 名）`}
+  description={brand.summary}
+  canonicalPath={`/brands/${brand.slug}/`}
+  jsonLd={schema}
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: '品牌档案', href: '/brands/' },
+      { label: brand.name }
+    ]}
+  />
+
+  <section class="ss27-section">
+    <div class="ss27-container-narrow">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px;">
+        <span class="ss27-rank-num" data-rank={brand.rank}>#{String(brand.rank).padStart(2, '0')}</span>
+        <span class="ss27-tag">{formatRankRuleLabel(brand.rankRule)}</span>
+        <span class="ss27-tag">{brand.lineType}</span>
+      </div>
+
+      <h1>{brand.name} 参数档案与参考套餐</h1>
+      <div class="ss27-answer-box">
+        <div class="ss27-answer-label">档案速览</div>
+        <p style="margin:0;">{brand.summary}</p>
+      </div>
+
+      <div class="ss27-spec-grid">
+        <div class="ss27-spec-cell">
+          <div class="ss27-spec-label">协议标注</div>
+          <div class="ss27-spec-value">{brand.protocols.join(' / ')}</div>
+        </div>
+        <div class="ss27-spec-cell">
+          <div class="ss27-spec-label">归档套餐数</div>
+          <div class="ss27-spec-value ss27-mono">{bPlans.length} 档</div>
+        </div>
+        <div class="ss27-spec-cell">
+          <div class="ss27-spec-label">测速 / 解锁</div>
+          <div class="ss27-spec-value">{brand.speedTestStatus}</div>
+        </div>
+        <div class="ss27-spec-cell">
+          <div class="ss27-spec-label">设备数 / 退款细则</div>
+          <div class="ss27-spec-value">{brand.refundPolicyStatus}</div>
+        </div>
+      </div>
+
+      <div class="ss27-card" style="margin-bottom:24px;">
+        <h2 style="margin:0 0 8px; font-size:1.08rem;">官方链接、推广入口与优惠码</h2>
+        <div style="display:grid; gap:10px; font-size:0.92rem;">
+          <div>
+            <strong>独立无参官网：</strong>
+            {brand.officialUrl ? (
+              <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer">{brand.officialUrl}</a>
+            ) : (
+              <span style="color:var(--ss27-ink-muted);">未公开（归档仅保留下方带参推广入口）</span>
+            )}
+          </div>
+          <div class="ss27-coupon-row">
+            <strong>参考优惠码：</strong>
+            {brand.couponCode ? (
+              <>
+                <span class="ss27-coupon-code">{brand.couponCode}</span>
+                <button type="button" class="ss27-btn ss27-btn-sm" data-copy-text={brand.couponCode}>复制优惠码</button>
+              </>
+            ) : (
+              <span style="color:var(--ss27-ink-muted);">暂无公开优惠码</span>
+            )}
+          </div>
+          <div class="ss27-coupon-row">
+            <a
+              class="ss27-btn ss27-btn-primary"
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              前往 {brand.name} 注册/查看套餐
+            </a>
+            <span class="ss27-section-note">邀请码：{brand.inviteCode}</span>
+          </div>
+          <p class="ss27-section-note" style="margin:0;">{SITE.affiliateDisclosure}</p>
+        </div>
+      </div>
+
+      <h2>归档参考套餐明细（{brand.sourcePeriod} 口径）</h2>
+      <p class="ss27-section-note" style="margin-bottom:12px;">
+        以下为 {brand.sourcePeriod} 归档参考值，实际价格、活动与流量重置条件请以品牌结账页面实时显示为准。
+      </p>
+      <div class="ss27-table-wrap" style="margin-bottom:24px;">
+        <table class="ss27-table">
+          <thead>
+            <tr>
+              <th scope="col">套餐名称</th>
+              <th scope="col">周期</th>
+              <th scope="col">参考价</th>
+              <th scope="col">流量配额</th>
+              <th scope="col">每 GB 成本</th>
+              <th scope="col">重置与说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bPlans.map((p) => (
+              <tr>
+                <td class="ss27-brand-name-cell">{p.name}</td>
+                <td><span class="ss27-tag">{formatCycleLabel(p.cycle)}</span></td>
+                <td class="ss27-price-val">{formatPrice(p.priceCny)}</td>
+                <td class="ss27-mono">
+                  {p.quotaRule === 'monthly_reset' && p.cycle === 'annual'
+                    ? `${p.quotaGb}GB/月`
+                    : `${p.quotaGb}GB`}
+                </td>
+                <td class="ss27-price-val">{formatUnitCost(p.unitCostCnyPerGb)}</td>
+                <td class="ss27-table-cell-wrap" style="font-size:0.85rem; color:var(--ss27-ink-muted);">{p.resetNote}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ss27-grid-2" style="margin-bottom:24px;">
+        <div class="ss27-card">
+          <h2 style="margin:0; font-size:1.05rem;">公开资料特点</h2>
+          <ul style="margin:0;">
+            {brand.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </div>
+        <div class="ss27-card">
+          <h2 style="margin:0; font-size:1.05rem;">信息边界与注意</h2>
+          <ul style="margin:0;">
+            {brand.considerations.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="ss27-note-box">
+        <strong>适用人群参考：</strong>{brand.suitableFor.join('；')}。资料记录核验日期：{brand.lastVerifiedAt}。
+        {brandArticle && (
+          <>
+            {' '}<a href={`/articles/${brandArticle.slug}/`}>阅读 {brand.name} 深度解析文章 →</a>
+          </>
+        )}
+      </div>
+
+      <h2>{brand.name} 常见问题（10 条）</h2>
+      <FaqList items={bFaqs} heading={`${brand.name} 常见问题`} includeSchema={true} openFirst={true} />
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:28px; padding-top:18px; border-top:1px solid var(--ss27-line);">
+        <div>
+          {prevBrand ? (
+            <a class="ss27-btn ss27-btn-sm" href={`/brands/${prevBrand.slug}/`}>← 上一家：{prevBrand.name}</a>
+          ) : (
+            <a class="ss27-btn ss27-btn-sm" href="/rankings/">← 返回排行榜</a>
+          )}
+        </div>
+        <a class="ss27-btn ss27-btn-sm" href="/compare/">加入横向对比</a>
+        <div>
+          {nextBrand ? (
+            <a class="ss27-btn ss27-btn-sm" href={`/brands/${nextBrand.slug}/`}>下一家：{nextBrand.name} →</a>
+          ) : (
+            <a class="ss27-btn ss27-btn-sm" href="/brands/">浏览全部品牌 →</a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

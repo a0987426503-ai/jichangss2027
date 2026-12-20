@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+---
+<BaseLayout
+  title="商业推广关系披露"
+  description="披露机场搜索2027 的联盟推广链接属性、佣金机制、编辑独立边界与无参官网区分原则。"
+  canonicalPath="/disclosure/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '商业披露' }]} />
+  <section class="ss27-section">
+    <div class="ss27-container-narrow ss27-prose">
+      <h1>商业推广关系披露</h1>
+      <p>{SITE.affiliateDisclosure}</p>
+      <h2>一、带参入口与独立主域分开存档</h2>
+      <p>凡附带邀请代码的外部跳转按钮，统一在新窗口打开并挂载规范的广告关系属性（<code>target="_blank"</code>、<code>rel="nofollow sponsored noopener noreferrer"</code>）。若某服务商另有经过核对的裸域地址，本站会单独列在“独立无参官网”一栏，绝不把跳转页冒充主站。</p>
+      <h2>二、佣金不换取虚假赞誉</h2>
+      <p>合作分成不会让未实测项变成“实测优异”，也不会遮掩缺失条款或混淆按月清零与总量池的区别。页内出现的折扣码仅作下单前测试用途，具体折后金额以目标结账界面的实时结算结果为准。</p>
+    </div>
+  </section>
+</BaseLayout>

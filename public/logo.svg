@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="机场搜索2027 标识">
+  <rect width="36" height="36" rx="8" fill="#192A56"/>
+  <rect x="7" y="9" width="12" height="2.4" rx="1.2" fill="#E8EEFF"/>
+  <rect x="7" y="14" width="9" height="2.4" rx="1.2" fill="#9BB3FF"/>
+  <rect x="7" y="19" width="7" height="2.4" rx="1.2" fill="#9BB3FF"/>
+  <circle cx="21" cy="19.5" r="6" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="25.5" y1="24" x2="29.5" y2="28" stroke="#53E0BD" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

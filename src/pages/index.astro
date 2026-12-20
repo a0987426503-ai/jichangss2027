@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SearchBox from '@/components/SearchBox.astro';
+import BrandTable from '@/components/BrandTable.astro';
+import FaqList from '@/components/FaqList.astro';
+import { SITE } from '@/data/site';
+import { allBrands, allGuides, faqsBundle } from '@/lib/data';
+
+const topTen = allBrands.slice(0, 10);
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '机场搜索2027 综合参考榜单',
+  numberOfItems: allBrands.length,
+  itemListElement: allBrands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`
+  }))
+};
+---
+<BaseLayout
+  title="机场搜索2027 — 机场参数检索、参考榜单与套餐对比目录"
+  description="机场搜索2027 提供 20 家核心品牌统一档案、78 档归档参考套餐每 GB 单价对比、客户端配置指南与故障排查清单。"
+  canonicalPath="/"
+  jsonLd={itemListSchema}
+>
+  <section class="ss27-hero" aria-labelledby="hero-heading">
+    <div class="ss27-container ss27-hero-inner">
+      <h1 id="hero-heading">{SITE.tagline}</h1>
+      <p class="ss27-hero-lead">
+        按统一字段检索机场品牌档案、参考套餐单价、协议支持与客户端教程；固定业务顺位与客观参数对比明确区分。
+      </p>
+      <SearchBox inputId="ss27-home-search" />
+      <div class="ss27-hero-shortcuts">
+        <a class="ss27-hero-shortcut" href="/rankings/">完整排行榜</a>
+        <a class="ss27-hero-shortcut" href="/plans/">套餐单价对比</a>
+        <a class="ss27-hero-shortcut" href="/guides/">客户端教程</a>
+        <a class="ss27-hero-shortcut" href="/troubleshooting/">连接故障排查</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <div class="ss27-section-head">
+        <div>
+          <h2>综合参考榜单（前 10 位）</h2>
+          <p class="ss27-section-note">全部 20 家品牌共用同一数据结构与档案格式，无单一品牌广告横幅。</p>
+        </div>
+        <a class="ss27-section-more" href="/rankings/">查看全部 20 家 →</a>
+      </div>
+
+      <div class="ss27-note-box">
+        <strong>排序与价格口径说明：</strong>
+        榜单顺位包含按业务规则锁定的固定名次（第 1–3、第 7–9 名）与一次性持久化随机分配顺位（第 4–6、第 10–20 名），非客观测速跑分排名。套餐价格为 2026-12 归档参考值，实际下单以服务商结账页为准。
+        <a href="/methodology/">查看完整方法论</a>
+      </div>
+
+      <BrandTable brands={topTen} showFilters={false} tableId="home-top10" />
+    </div>
+  </section>
+
+  <section class="ss27-section ss27-band">
+    <div class="ss27-container">
+      <div class="ss27-section-head">
+        <div>
+          <h2>按任务直达</h2>
+          <p class="ss27-section-note">围绕实际检索与选购需求组织入口，减少翻找成本。</p>
+        </div>
+      </div>
+
+      <div class="ss27-grid-4">
+        <article class="ss27-card">
+          <h3 class="ss27-card-title">套餐与单价筛选</h3>
+          <p class="ss27-card-desc">汇总全部 78 档归档参考套餐，按月付、年付、不限时包筛选并查看折合每 GB 参考成本。</p>
+          <a class="ss27-btn ss27-btn-sm" href="/plans/">打开套餐对比</a>
+        </article>
+        <article class="ss27-card">
+          <h3 class="ss27-card-title">品牌横向对比</h3>
+          <p class="ss27-card-desc">并排对照任意 2 至 3 家品牌的顺位规则、协议标注、最低入门门槛与优惠码。</p>
+          <a class="ss27-btn ss27-btn-sm" href="/compare/">打开对比工具</a>
+        </article>
+        <article class="ss27-card">
+          <h3 class="ss27-card-title">客户端配置指南</h3>
+          <p class="ss27-card-desc">覆盖 Windows Clash Verge Rev、iOS Shadowrocket 以及 macOS / Android 主流软件选型。</p>
+          <a class="ss27-btn ss27-btn-sm" href="/guides/">浏览教程</a>
+        </article>
+        <article class="ss27-card">
+          <h3 class="ss27-card-title">线路与故障排障</h3>
+          <p class="ss27-card-desc">解释 IEPL/IPLC/BGP 与 VLESS/Trojan 概念，提供订阅失败与节点超时自检清单。</p>
+          <a class="ss27-btn ss27-btn-sm" href="/troubleshooting/">查看排障指南</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <div class="ss27-section-head">
+        <div>
+          <h2>基础参考手册</h2>
+          <p class="ss27-section-note">先解决客户端导入、协议理解与连接故障等高频基础问题。</p>
+        </div>
+        <a class="ss27-section-more" href="/articles/">查看知识与规划目录 →</a>
+      </div>
+
+      <div class="ss27-grid-3">
+        {allGuides.map((g) => (
+          <article class="ss27-card">
+            <div><span class="ss27-tag">{g.categoryLabel}</span></div>
+            <h3 class="ss27-card-title">
+              <a href={`/${g.category}/${g.slug}/`}>{g.title}</a>
+            </h3>
+            <p class="ss27-card-desc">{g.description}</p>
+            <a class="ss27-section-more" href={`/${g.category}/${g.slug}/`}>阅读参考 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ss27-section ss27-band">
+    <div class="ss27-container-narrow">
+      <div class="ss27-section-head">
+        <div>
+          <h2>使用前常见问题</h2>
+          <p class="ss27-section-note">了解榜单规则、参考价格时效及商业披露边界。</p>
+        </div>
+        <a class="ss27-section-more" href="/faq/">全部问答 →</a>
+      </div>
+      <FaqList items={faqsBundle.home} heading="首页常见问题" includeSchema={true} openFirst={true} />
+    </div>
+  </section>
+</BaseLayout>

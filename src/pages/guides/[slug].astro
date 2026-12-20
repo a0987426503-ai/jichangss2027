@@ -1,0 +1,14 @@
+---
+import GuideReader from '@/components/GuideReader.astro';
+import { getGuidesByCategory } from '@/lib/data';
+
+export function getStaticPaths() {
+  return getGuidesByCategory('guides').map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide }
+  }));
+}
+
+const { guide } = Astro.props;
+---
+<GuideReader guide={guide} />

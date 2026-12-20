@@ -1,0 +1,166 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import {
+  allBrands,
+  getPlansByBrand,
+  getLowestMonthlyPlan,
+  getLowestAnnualPlan,
+  getLowestOnetimePlan,
+  getLowestUnitCostPlan,
+  formatPrice,
+  formatUnitCost,
+  formatRankRuleLabel
+} from '@/lib/data';
+
+const compareData = allBrands.map((b) => {
+  const bPlans = getPlansByBrand(b.slug);
+  const lowM = getLowestMonthlyPlan(b.slug);
+  const lowA = getLowestAnnualPlan(b.slug);
+  const lowO = getLowestOnetimePlan(b.slug);
+  const lowU = getLowestUnitCostPlan(b.slug);
+  return {
+    slug: b.slug,
+    name: b.name,
+    rank: b.rank,
+    ruleLabel: formatRankRuleLabel(b.rankRule),
+    lineType: b.lineType,
+    protocols: b.protocols.join(' / '),
+    planCount: bPlans.length,
+    lowMonthly: lowM ? `${formatPrice(lowM.priceCny)} / ${lowM.quotaGb}GB` : '无月付记录',
+    lowAnnual: lowA ? `${formatPrice(lowA.priceCny)} (${lowA.quotaRule === 'annual_pool' ? `年总量 ${lowA.quotaGb}GB` : `${lowA.quotaGb}GB/月`})` : '无年付记录',
+    lowOnetime: lowO ? `${formatPrice(lowO.priceCny)} / ${lowO.quotaGb}GB` : '无买断包记录',
+    bestUnit: lowU ? `${formatUnitCost(lowU.unitCostCnyPerGb)}（${lowU.name}）` : '—',
+    coupon: b.couponCode ?? '未公开',
+    officialUrl: b.officialUrl ?? '未公开',
+    speedStatus: b.speedTestStatus,
+    refundStatus: b.refundPolicyStatus
+  };
+});
+const compareJson = JSON.stringify(compareData);
+---
+<BaseLayout
+  title="品牌横向参数对比工具"
+  description="选择 2 至 3 家机场品牌，基于统一归档数据源并排对比顺位规则、协议、参考门槛价、每 GB 成本与优惠码。"
+  canonicalPath="/compare/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '横向对比' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <h1>品牌横向参数对比工具</h1>
+      <p class="ss27-section-note" style="margin-bottom:16px;">
+        从目录挑出两到三家服务商同屏对照公开参数；所有条目均实时读取统一数据源。
+      </p>
+
+      <div class="ss27-controls">
+        <div class="ss27-control-group">
+          <label class="ss27-control-label" for="cmp-a">品牌 A</label>
+          <select class="ss27-select" id="cmp-a">
+            {allBrands.map((b, i) => (
+              <option value={b.slug} selected={i === 0}>#{b.rank} {b.name}</option>
+            ))}
+          </select>
+        </div>
+        <div class="ss27-control-group">
+          <label class="ss27-control-label" for="cmp-b">品牌 B</label>
+          <select class="ss27-select" id="cmp-b">
+            {allBrands.map((b, i) => (
+              <option value={b.slug} selected={i === 1}>#{b.rank} {b.name}</option>
+            ))}
+          </select>
+        </div>
+        <div class="ss27-control-group">
+          <label class="ss27-control-label" for="cmp-c">品牌 C</label>
+          <select class="ss27-select" id="cmp-c">
+            <option value="">不对比第三家</option>
+            {allBrands.map((b, i) => (
+              <option value={b.slug} selected={i === 2}>#{b.rank} {b.name}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="ss27-table-wrap">
+        <table class="ss27-table" id="cmp-table">
+          <thead>
+            <tr id="cmp-thead">
+              <th scope="col">对比字段</th>
+              <th scope="col">环球梯</th>
+              <th scope="col">大佬云</th>
+              <th scope="col">云界线</th>
+            </tr>
+          </thead>
+          <tbody id="cmp-tbody"></tbody>
+        </table>
+      </div>
+      <script type="application/json" id="cmp-data" set:html={compareJson} />
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const raw = document.getElementById('cmp-data');
+      const sa = document.getElementById('cmp-a');
+      const sb = document.getElementById('cmp-b');
+      const sc = document.getElementById('cmp-c');
+      const thead = document.getElementById('cmp-thead');
+      const tbody = document.getElementById('cmp-tbody');
+      if (!raw || !sa || !sb || !sc || !thead || !tbody) return;
+      const list = JSON.parse(raw.textContent || '[]');
+      const bySlug = Object.fromEntries(list.map((x) => [x.slug, x]));
+
+      const fields = [
+        ['顺位 / 规则', (x) => `#${x.rank}（${x.ruleLabel}）`],
+        ['线路标注', (x) => x.lineType],
+        ['协议标注', (x) => x.protocols],
+        ['归档档位数', (x) => `${x.planCount} 档`],
+        ['月付入门参考', (x) => x.lowMonthly],
+        ['年付参考', (x) => x.lowAnnual],
+        ['不限时包参考', (x) => x.lowOnetime],
+        ['最低参考单价', (x) => x.bestUnit],
+        ['参考优惠码', (x) => x.coupon],
+        ['独立无参官网', (x) => x.officialUrl],
+        ['测速 / 解锁', (x) => x.speedStatus],
+        ['退款细则', (x) => x.refundStatus]
+      ];
+
+      const render = () => {
+        const picked = [sa.value, sb.value, sc.value].filter(Boolean).map((s) => bySlug[s]).filter(Boolean);
+        thead.innerHTML = '';
+        const th0 = document.createElement('th');
+        th0.scope = 'col';
+        th0.textContent = '对比字段';
+        thead.appendChild(th0);
+        picked.forEach((b) => {
+          const th = document.createElement('th');
+          th.scope = 'col';
+          const a = document.createElement('a');
+          a.href = `/brands/${b.slug}/`;
+          a.textContent = b.name;
+          th.appendChild(a);
+          thead.appendChild(th);
+        });
+
+        tbody.innerHTML = '';
+        fields.forEach(([label, fn]) => {
+          const tr = document.createElement('tr');
+          const td0 = document.createElement('td');
+          td0.className = 'ss27-brand-name-cell';
+          td0.textContent = label;
+          tr.appendChild(td0);
+          picked.forEach((b) => {
+            const td = document.createElement('td');
+            td.className = 'ss27-table-cell-wrap';
+            td.textContent = fn(b);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      };
+
+      [sa, sb, sc].forEach((el) => el.addEventListener('change', render));
+      render();
+    })();
+  </script>
+</BaseLayout>

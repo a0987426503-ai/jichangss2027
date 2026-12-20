@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#192A56" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#F1F4FA"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#192A56"/>
+  <g transform="translate(88,165)">
+    <rect width="84" height="84" rx="18" fill="#192A56"/>
+    <rect x="16" y="21" width="28" height="5.5" rx="2.75" fill="#E8EEFF"/>
+    <rect x="16" y="33" width="21" height="5.5" rx="2.75" fill="#9BB3FF"/>
+    <rect x="16" y="45" width="16" height="5.5" rx="2.75" fill="#9BB3FF"/>
+    <circle cx="49" cy="46" r="14" stroke="#FFFFFF" stroke-width="5.5" fill="none"/>
+    <line x1="59.5" y1="56.5" x2="69" y2="66" stroke="#53E0BD" stroke-width="6.2" stroke-linecap="round"/>
+  </g>
+  <text x="88" y="328" font-family="PingFang SC, Microsoft YaHei UI, sans-serif" font-size="68" font-weight="800" fill="#0E1930">机场搜索2027</text>
+  <text x="88" y="392" font-family="PingFang SC, Microsoft YaHei UI, sans-serif" font-size="30" font-weight="500" fill="#47586E">机场参数检索 · 统一参考榜单 · 套餐单价对比 · 客户端教程</text>
+  <rect x="88" y="438" width="420" height="4" rx="2" fill="#2349E6"/>
+  <text x="88" y="502" font-family="ui-monospace, Consolas, monospace" font-size="24" font-weight="600" fill="#192A56">https://jichangss2027.top/</text>
+</svg>

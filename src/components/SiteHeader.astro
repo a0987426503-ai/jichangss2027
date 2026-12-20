@@ -1,0 +1,92 @@
+---
+import { SITE } from '@/data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href);
+---
+<header class="ss27-header">
+  <div class="ss27-container ss27-header-inner">
+    <a class="ss27-brand-link" href="/" aria-label={`${SITE.name} 首页`}>
+      <img class="ss27-brand-mark" src="/logo.svg" alt="" width="28" height="28" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav class="ss27-nav" aria-label="主导航">
+      {SITE.navItems.map((item) => (
+        <a
+          class="ss27-nav-link"
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="ss27-header-actions">
+      <a class="ss27-search-trigger" href="/search/" aria-label="站内搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
+        </svg>
+        <span class="ss27-search-trigger-label">搜索</span>
+      </a>
+      <button
+        type="button"
+        class="ss27-menu-btn"
+        aria-label="展开菜单"
+        aria-expanded="false"
+        aria-controls="ss27-mobile-drawer"
+        id="ss27-menu-toggle"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" stroke-linecap="round" />
+          <line x1="4" y1="12" x2="20" y2="12" stroke-linecap="round" />
+          <line x1="4" y1="17" x2="20" y2="17" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ss27-mobile-drawer" id="ss27-mobile-drawer" data-open="false">
+    <nav aria-label="移动端导航">
+      <ul class="ss27-mobile-nav-list">
+        {SITE.navItems.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/compare/" aria-current={isActive('/compare/') ? 'page' : undefined}>横向对比工具</a>
+        </li>
+        <li>
+          <a href="/faq/" aria-current={isActive('/faq/') ? 'page' : undefined}>常见问题</a>
+        </li>
+        <li>
+          <a href="/search/" aria-current={isActive('/search/') ? 'page' : undefined}>站内搜索</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('ss27-menu-toggle');
+    const drawer = document.getElementById('ss27-mobile-drawer');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', () => {
+      const open = drawer.getAttribute('data-open') === 'true';
+      drawer.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-label', open ? '展开菜单' : '收起菜单');
+    });
+  })();
+</script>

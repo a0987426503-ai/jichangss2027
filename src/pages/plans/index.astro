@@ -1,0 +1,210 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+import {
+  allBrands,
+  allPlans,
+  formatCycleLabel,
+  formatPrice,
+  formatUnitCost
+} from '@/lib/data';
+
+const brandRankMap = Object.fromEntries(allBrands.map((b) => [b.slug, b.rank]));
+const sortedPlans = [...allPlans].sort((a, b) => {
+  const ra = brandRankMap[a.brandSlug] ?? 99;
+  const rb = brandRankMap[b.brandSlug] ?? 99;
+  return ra !== rb ? ra - rb : a.priceCny - b.priceCny;
+});
+const monthlyCount = allPlans.filter((p) => p.cycle === 'monthly').length;
+const annualCount = allPlans.filter((p) => p.cycle === 'annual' || p.cycle === 'custom').length;
+const onetimeCount = allPlans.filter((p) => p.cycle === 'onetime').length;
+---
+<BaseLayout
+  title="78 档参考套餐对比与单 GB 成本计算"
+  description="统一汇总 20 家核心品牌共 78 档归档参考套餐，支持按周期、预算上限及排序方式筛选，并内置单 GB 成本计算器。"
+  canonicalPath="/plans/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '套餐对比' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <h1>参考套餐汇总与单价折算</h1>
+      <p class="ss27-section-note" style="margin-bottom:16px;">
+        账面共载入 {allPlans.length} 条样本（按月结算 {monthlyCount} 条、年度及共享池 {annualCount} 条、无期限买断 {onetimeCount} 条），截点为 {SITE.planReferencePeriod}。
+      </p>
+
+      <div class="ss27-note-box">
+        <strong>折算式说明：</strong>
+        单月方案按“月价 ÷ 单月配额”；按月重发的年费方案按“年价 ÷（月配额 × 12）”；全年共享池与无期限买断款按“总额 ÷ 标称总配额”。数值仅作同一标尺查阅，付款金额与清零细节请看服务商结账画面。
+      </div>
+
+      <div id="cycle-monthly" class="ss27-card" style="margin-bottom:20px;">
+        <h2 style="margin:0 0 8px; font-size:1.1rem;">自定义流量折算器</h2>
+        <div class="ss27-controls" style="margin-bottom:0; background:#fff;">
+          <div class="ss27-control-group">
+            <label class="ss27-control-label" for="calc-price">套餐总价（元）</label>
+            <input class="ss27-input ss27-mono" id="calc-price" type="number" min="0.1" step="0.1" value="39" style="width:110px;" />
+          </div>
+          <div class="ss27-control-group">
+            <label class="ss27-control-label" for="calc-gb">流量配额（GB）</label>
+            <input class="ss27-input ss27-mono" id="calc-gb" type="number" min="1" step="1" value="280" style="width:110px;" />
+          </div>
+          <div class="ss27-control-group">
+            <label class="ss27-control-label" for="calc-months">月重置次数</label>
+            <select class="ss27-select" id="calc-months">
+              <option value="1">1（单月 / 总量 / 买断）</option>
+              <option value="12">12（年付按月重置）</option>
+              <option value="3">3（季付按月重置）</option>
+            </select>
+          </div>
+          <div class="ss27-control-group">
+            <span class="ss27-control-label">折合单价：</span>
+            <strong class="ss27-mono" id="calc-result" style="color:var(--ss27-cobalt);">¥0.139/GB</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ss27-controls" id="plan-filters">
+        <div class="ss27-control-group">
+          <label class="ss27-control-label" for="pf-cycle">档期</label>
+          <select class="ss27-select" id="pf-cycle">
+            <option value="all">所有（{allPlans.length}）</option>
+            <option value="monthly">按月结算（{monthlyCount}）</option>
+            <option value="annual_group">年度及共享池（{annualCount}）</option>
+            <option value="onetime">无期限买断（{onetimeCount}）</option>
+          </select>
+        </div>
+        <div class="ss27-control-group">
+          <label class="ss27-control-label" for="pf-max-price">预算封顶（¥）</label>
+          <input class="ss27-input ss27-mono" id="pf-max-price" type="number" min="1" placeholder="不限" style="width:100px;" />
+        </div>
+        <div class="ss27-control-group">
+          <label class="ss27-control-label" for="pf-sort">排列顺序</label>
+          <select class="ss27-select" id="pf-sort">
+            <option value="rank">顺位默认</option>
+            <option value="unit_asc">折算单价升序</option>
+            <option value="price_asc">账面总价升序</option>
+            <option value="quota_desc">标称配额降序</option>
+          </select>
+        </div>
+        <span class="ss27-section-note" id="pf-count">显示 {allPlans.length} 档</span>
+      </div>
+
+      <div id="cycle-annual" class="ss27-sr-only">年付筛选锚点</div>
+      <div id="cycle-onetime" class="ss27-sr-only">不限时筛选锚点</div>
+
+      <div class="ss27-table-wrap">
+        <table class="ss27-table" id="plans-table">
+          <thead>
+            <tr>
+              <th scope="col">服务商</th>
+              <th scope="col">方案名</th>
+              <th scope="col">计费</th>
+              <th scope="col">参考价</th>
+              <th scope="col">配额口径</th>
+              <th scope="col">折算单价</th>
+              <th scope="col">账期备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sortedPlans.map((p) => (
+              <tr
+                data-cycle={p.cycle}
+                data-price={p.priceCny}
+                data-unit={p.unitCostCnyPerGb}
+                data-quota={p.annualTotalGb ?? p.quotaGb}
+                data-rank={brandRankMap[p.brandSlug] ?? 99}
+              >
+                <td class="ss27-brand-name-cell">
+                  <a href={`/brands/${p.brandSlug}/`}>{p.brandName}</a>
+                  <span class="ss27-price-sub">#{brandRankMap[p.brandSlug]}</span>
+                </td>
+                <td>{p.name}</td>
+                <td><span class="ss27-tag">{formatCycleLabel(p.cycle)}</span></td>
+                <td class="ss27-price-val">{formatPrice(p.priceCny)}</td>
+                <td class="ss27-mono">
+                  {p.quotaRule === 'monthly_reset' && p.cycle === 'annual'
+                    ? `${p.quotaGb}GB/月（年 ${p.annualTotalGb}GB）`
+                    : p.quotaRule === 'annual_pool'
+                      ? `全年总量 ${p.quotaGb}GB`
+                      : `${p.quotaGb}GB`}
+                </td>
+                <td class="ss27-price-val">{formatUnitCost(p.unitCostCnyPerGb)}</td>
+                <td class="ss27-table-cell-wrap" style="font-size:0.84rem; color:var(--ss27-ink-muted);">{p.resetNote}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      // Cost calculator
+      const cp = document.getElementById('calc-price');
+      const cg = document.getElementById('calc-gb');
+      const cm = document.getElementById('calc-months');
+      const cr = document.getElementById('calc-result');
+      const updateCalc = () => {
+        const price = parseFloat(cp.value || '0');
+        const gb = parseFloat(cg.value || '0');
+        const months = parseFloat(cm.value || '1');
+        if (price > 0 && gb > 0 && months > 0) {
+          cr.textContent = `¥${(price / (gb * months)).toFixed(3)}/GB`;
+        } else {
+          cr.textContent = '请输入有效正数';
+        }
+      };
+      [cp, cg, cm].forEach((el) => el && el.addEventListener('input', updateCalc));
+
+      // Filter & sort table
+      const pfCycle = document.getElementById('pf-cycle');
+      const pfMax = document.getElementById('pf-max-price');
+      const pfSort = document.getElementById('pf-sort');
+      const pfCount = document.getElementById('pf-count');
+      const tbody = document.querySelector('#plans-table tbody');
+      if (!tbody) return;
+
+      const applyHashPreset = () => {
+        const h = window.location.hash;
+        if (h === '#cycle-monthly') pfCycle.value = 'monthly';
+        else if (h === '#cycle-annual') pfCycle.value = 'annual_group';
+        else if (h === '#cycle-onetime') pfCycle.value = 'onetime';
+      };
+      applyHashPreset();
+      window.addEventListener('hashchange', () => { applyHashPreset(); updateTable(); });
+
+      const updateTable = () => {
+        const cyc = pfCycle.value;
+        const maxP = pfMax.value ? parseFloat(pfMax.value) : Infinity;
+        const sortBy = pfSort.value;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort((a, b) => {
+          if (sortBy === 'unit_asc') return parseFloat(a.dataset.unit) - parseFloat(b.dataset.unit);
+          if (sortBy === 'price_asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+          if (sortBy === 'quota_desc') return parseFloat(b.dataset.quota) - parseFloat(a.dataset.quota);
+          return parseInt(a.dataset.rank, 10) - parseInt(b.dataset.rank, 10) || parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+        });
+        let visible = 0;
+        rows.forEach((tr) => {
+          const tc = tr.dataset.cycle;
+          const tp = parseFloat(tr.dataset.price);
+          const cycOk =
+            cyc === 'all' ||
+            (cyc === 'annual_group' ? tc === 'annual' || tc === 'custom' : tc === cyc);
+          const priceOk = tp <= maxP;
+          const show = cycOk && priceOk;
+          tr.style.display = show ? '' : 'none';
+          if (show) visible++;
+          tbody.appendChild(tr);
+        });
+        if (pfCount) pfCount.textContent = `显示 ${visible} 档`;
+      };
+      [pfCycle, pfMax, pfSort].forEach((el) => el && el.addEventListener('change', updateTable));
+      pfMax && pfMax.addEventListener('input', updateTable);
+      updateTable();
+    })();
+  </script>
+</BaseLayout>

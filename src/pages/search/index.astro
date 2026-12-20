@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { getAllSearchIndexItems } from '@/lib/data';
+
+const fallbackItems = getAllSearchIndexItems();
+const fallbackJson = JSON.stringify(fallbackItems);
+---
+<BaseLayout
+  title="站内搜索"
+  description="在机场搜索2027 全站检索品牌档案、协议标签、优惠码、套餐口径、客户端教程与连接排障指南。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container-narrow">
+      <h1>站内全文检索</h1>
+      <p class="ss27-section-note" style="margin-bottom:16px;">
+        支持搜索品牌名称、协议（VLESS / Trojan）、优惠码（如 HQ66）、客户端名称或排障报错关键词。
+      </p>
+
+      <form class="ss27-search-form" id="ss27-page-search-form" role="search" style="margin-bottom:20px;">
+        <label class="ss27-sr-only" for="ss27-page-search-input">输入检索词</label>
+        <input
+          class="ss27-search-input"
+          id="ss27-page-search-input"
+          type="search"
+          name="q"
+          placeholder="输入关键词开始检索…"
+          autocomplete="off"
+        />
+        <button class="ss27-search-submit" type="submit">搜索</button>
+      </form>
+
+      <p class="ss27-section-note" id="ss27-search-status" style="margin-bottom:14px;">
+        输入关键词后将优先调用 Pagefind 本地全文索引；若当前为未索引预览环境，则自动回退到内置目录索引。
+      </p>
+
+      <div id="ss27-search-output" style="display:grid; gap:12px; min-height:220px;"></div>
+      <script type="application/json" id="ss27-fallback-index" set:html={fallbackJson} />
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('ss27-page-search-form');
+      const input = document.getElementById('ss27-page-search-input');
+      const output = document.getElementById('ss27-search-output');
+      const status = document.getElementById('ss27-search-status');
+      const raw = document.getElementById('ss27-fallback-index');
+      if (!form || !input || !output || !status || !raw) return;
+
+      let fallback = [];
+      try { fallback = JSON.parse(raw.textContent || '[]'); } catch { fallback = []; }
+      let pf = null;
+
+      const loadPagefind = async () => {
+        if (pf) return pf;
+        try {
+          pf = await import('/pagefind/pagefind.js');
+          if (pf && pf.init) await pf.init();
+          return pf;
+        } catch {
+          return null;
+        }
+      };
+
+      const renderCard = (title, url, meta, type) => {
+        const card = document.createElement('article');
+        card.className = 'ss27-card';
+        card.style.padding = '14px 16px';
+
+        const top = document.createElement('div');
+        top.style.display = 'flex';
+        top.style.flexWrap = 'wrap';
+        top.style.alignItems = 'center';
+        top.style.gap = '8px';
+
+        if (type) {
+          const tag = document.createElement('span');
+          tag.className = 'ss27-tag';
+          tag.textContent = type;
+          top.appendChild(tag);
+        }
+        const h = document.createElement('h2');
+        h.style.margin = '0';
+        h.style.fontSize = '1.02rem';
+        const a = document.createElement('a');
+        a.href = url;
+        a.textContent = title;
+        h.appendChild(a);
+        top.appendChild(h);
+
+        const p = document.createElement('p');
+        p.style.margin = '4px 0 0';
+        p.style.fontSize = '0.88rem';
+        p.style.color = 'var(--ss27-ink-muted)';
+        p.textContent = meta || '';
+
+        card.appendChild(top);
+        if (meta) card.appendChild(p);
+        output.appendChild(card);
+      };
+
+      const doSearch = async (q) => {
+        const kw = q.trim();
+        output.innerHTML = '';
+        if (!kw) {
+          status.textContent = '以下为快速索引入口，您也可以在上方输入关键词检索全文：';
+          fallback.slice(0, 10).forEach((item) => renderCard(item.title, item.url, item.meta, item.type));
+          return;
+        }
+
+        const mod = await loadPagefind();
+        if (mod && typeof mod.search === 'function') {
+          try {
+            const res = await mod.search(kw);
+            const items = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
+            if (items.length) {
+              status.textContent = `Pagefind 全文索引共匹配 ${res.results.length} 条结果（展示前 ${items.length} 条）。`;
+              items.forEach((it) => {
+                const plainExcerpt = (it.excerpt || '').replace(/<[^>]+>/g, '');
+                renderCard((it.meta && it.meta.title) || it.url, it.url, plainExcerpt, '全文命中');
+              });
+              return;
+            }
+          } catch {
+            // Fall through safely to built-in SSOT directory search
+          }
+        }
+
+        const low = kw.toLowerCase();
+        const hits = fallback.filter((it) => (it.title + ' ' + it.type + ' ' + it.meta).toLowerCase().includes(low));
+        status.textContent = `目录索引匹配 ${hits.length} 条结果。`;
+        if (!hits.length) {
+          const p = document.createElement('p');
+          p.textContent = '未找到匹配条目，建议尝试更短的关键词（如品牌名、VLESS、Trojan、月付、Clash）。';
+          output.appendChild(p);
+          return;
+        }
+        hits.forEach((it) => renderCard(it.title, it.url, it.meta, it.type));
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const initQ = params.get('q') || '';
+      input.value = initQ;
+      doSearch(initQ);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = input.value;
+        const url = new URL(window.location.href);
+        if (q.trim()) url.searchParams.set('q', q.trim());
+        else url.searchParams.delete('q');
+        window.history.replaceState({}, '', url.toString());
+        doSearch(q);
+      });
+    })();
+  </script>
+</BaseLayout>

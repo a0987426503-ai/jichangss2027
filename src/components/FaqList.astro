@@ -1,0 +1,45 @@
+---
+import type { FaqItem } from '@/data/schema';
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  includeSchema?: boolean;
+  openFirst?: boolean;
+}
+
+const {
+  items,
+  heading = '常见问题',
+  includeSchema = true,
+  openFirst = false
+} = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer
+    }
+  }))
+};
+---
+<section class="ss27-faq-block" aria-label={heading}>
+  <div class="ss27-faq-list">
+    {items.map((item, idx) => (
+      <details class="ss27-faq-item" open={openFirst && idx === 0} data-faq-id={item.id}>
+        <summary class="ss27-faq-question">{item.question}</summary>
+        <div class="ss27-faq-answer">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+{includeSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+import { allBrands, allPlans, allGuides } from '@/lib/data';
+---
+<BaseLayout
+  title="关于机场搜索2027"
+  description="介绍机场搜索2027 的站点定位、目录结构、数据维护原则与内容范围。"
+  canonicalPath="/about/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '关于本站' }]} />
+  <section class="ss27-section">
+    <div class="ss27-container-narrow ss27-prose">
+      <h1>关于机场搜索2027</h1>
+      <div class="ss27-answer-box">
+        <div class="ss27-answer-label">目录定位</div>
+        <p style="margin:0;">{SITE.name}（{SITE.url}）是一部面向中文读者的轻量参数索引手册，聚焦字段查询、统一口径比价与客户端操作指引。</p>
+      </div>
+      <h2>站内现存内容块</h2>
+      <ul>
+        <li><strong>品牌卡片库（{allBrands.length} 家）：</strong>每页采用整齐划一的栏位，依次陈列顺位归属、协议标记、线路描述、折扣码以及裸域与带参入口。</li>
+        <li><strong>资费折算表（{allPlans.length} 档）：</strong>把按月重发、年度按月重发、全年共享池与长期买断四套规则换算到同一单价尺子上。</li>
+        <li><strong>操作参考书（{allGuides.length} 篇）：</strong>围绕常见终端安装导入、术语辨析与断连自查给出可直接执行的步骤。</li>
+      </ul>
+      <h2>明确划出的红线</h2>
+      <ul>
+        <li>没有可复核原始采样日志的速率、延迟或解锁项目，一律不冠以“亲测”字样。</li>
+        <li>不会把预设的业务排序包装成纯测速或纯价格算分榜。</li>
+        <li>与收录厂商保持独立边界，不以官方客服口吻承诺退款或工单时效。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

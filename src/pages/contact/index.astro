@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+---
+<BaseLayout
+  title="联系与纠错说明"
+  description="提供机场搜索2027 唯一公开指定联系渠道 Telegram @swbl1100 及适用范围说明。"
+  canonicalPath="/contact/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '联系我们' }]} />
+  <section class="ss27-section">
+    <div class="ss27-container-narrow ss27-prose">
+      <h1>联系与纠错说明</h1>
+      <div class="ss27-card" style="margin-bottom:20px;">
+        <h2 style="margin:0 0 8px; font-size:1.1rem;">公开联系渠道</h2>
+        <p style="margin:0 0 12px;">
+          Telegram：<a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer"><strong>{SITE.telegramHandle}</strong></a>
+          （<span class="ss27-mono">{SITE.telegramUrl}</span>）
+        </p>
+        <p class="ss27-section-note" style="margin:0;">
+          仅用于接收本站资料纠错、失效链接提醒、数据口径反馈与合规合作咨询。本站不设其他未确认的公开邮箱、电话或客服二维码。
+        </p>
+      </div>
+      <h2>反馈建议附带的信息</h2>
+      <ul>
+        <li>涉及的具体页面路径（例如 <code>/brands/xxx/</code> 或 <code>/plans/</code>）。</li>
+        <li>发现差异的参数字段及可公开核验的依据时间。</li>
+        <li>请勿在任何联系消息中发送您的个人密码、支付凭证或私人订阅链接。</li>
+      </ul>
+      <div class="ss27-note-box">
+        <strong>服务边界提醒：</strong>上述账号仅代表本站内容联系入口，不代表任何机场品牌官方客服，亦不承诺全天候即时响应或代处理第三方退款与工单。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FaqList from '@/components/FaqList.astro';
+import { SITE } from '@/data/site';
+import { getBrandBySlug } from '@/lib/data';
+import type { Guide } from '@/data/schema';
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const catHref = `/${guide.category}/`;
+const pagePath = `/${guide.category}/${guide.slug}/`;
+const relatedBrands = guide.relatedBrandSlugs.map((s) => getBrandBySlug(s)).filter(Boolean);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: guide.h1,
+  description: guide.description,
+  url: `${SITE.domain}${pagePath}`,
+  image: `${SITE.domain}/og-default.png`,
+  inLanguage: SITE.language,
+  datePublished: guide.datePublished,
+  dateModified: guide.dateModified,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.domain}/logo.svg`
+    }
+  }
+};
+---
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={pagePath}
+  ogType="article"
+  datePublished={guide.datePublished}
+  dateModified={guide.dateModified}
+  jsonLd={articleSchema}
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: guide.categoryLabel, href: catHref },
+      { label: guide.h1 }
+    ]}
+  />
+
+  <div class="ss27-container">
+    <div class="ss27-reader-grid">
+      <aside class="ss27-toc" aria-label="本页目录">
+        <h2 class="ss27-toc-title">本页目录</h2>
+        <ul>
+          {guide.sections.map((s) => (
+            <li><a href={`#${s.id}`}>{s.heading}</a></li>
+          ))}
+          <li><a href="#guide-faq">常见问题（10 条）</a></li>
+        </ul>
+      </aside>
+
+      <article class="ss27-prose" style="min-width:0;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span class="ss27-tag">{guide.categoryLabel}</span>
+          <span class="ss27-tag">发布于 {guide.datePublished}</span>
+        </div>
+
+        <h1>{guide.h1}</h1>
+
+        <div class="ss27-answer-box">
+          <div class="ss27-answer-label">核心要点速答</div>
+          <p style="margin:0;">{guide.answerFirst}</p>
+        </div>
+
+        <p class="ss27-section-note" style="margin-bottom:18px;">
+          适用范围：{guide.applicableEnv}
+        </p>
+
+        {guide.sections.map((s) => (
+          <section id={s.id} style="margin-bottom:24px;">
+            <h2>{s.heading}</h2>
+            {s.paragraphs.map((p) => <p>{p}</p>)}
+            {s.bullets && (
+              <ul>
+                {s.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+            {s.table && (
+              <div class="ss27-table-wrap" style="margin-block:14px;">
+                <table class="ss27-table">
+                  <thead>
+                    <tr>
+                      {s.table.headers.map((h) => <th scope="col">{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, ci) => (
+                          <td class={ci === 0 ? 'ss27-brand-name-cell' : 'ss27-table-cell-wrap'}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        ))}
+
+        {relatedBrands.length > 0 && (
+          <div class="ss27-note-box" style="margin-top:24px;">
+            <strong>相关品牌参数档案：</strong>
+            {relatedBrands.map((b, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={`/brands/${b!.slug}/`}>{b!.name}（#{b!.rank}）</a>
+              </>
+            ))}
+          </div>
+        )}
+
+        <section id="guide-faq" style="margin-top:28px;">
+          <h2>常见问题（10 条）</h2>
+          <FaqList items={guide.faqs} heading={`${guide.h1} 常见问题`} includeSchema={true} openFirst={true} />
+        </section>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

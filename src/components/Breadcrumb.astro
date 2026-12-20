@@ -1,0 +1,40 @@
+---
+import { SITE } from '@/data/site';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: item.href.startsWith('http') ? item.href : `${SITE.domain}${item.href}` } : {})
+  }))
+};
+---
+<nav class="ss27-breadcrumb" aria-label="面包屑导航">
+  <div class="ss27-container">
+    <ol>
+      {items.map((item, idx) => (
+        <li>
+          {item.href && idx < items.length - 1 ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span aria-current={idx === items.length - 1 ? 'page' : undefined}>{item.label}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

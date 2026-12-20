@@ -1,0 +1,12 @@
+# Cloudflare Pages 规范化重定向 — 机场搜索2027
+# 防止尾斜杠缺失或旧别名产生重复路径（不建立外部未授权跳转）
+/ranking /rankings/ 301
+/ranking/ /rankings/ 301
+/brand /brands/ 301
+/brand/ /brands/ 301
+/plan /plans/ 301
+/plan/ /plans/ 301
+/guide /guides/ 301
+/guide/ /guides/ 301
+/article /articles/ 301
+/article/ /articles/ 301

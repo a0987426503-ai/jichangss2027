@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+---
+<BaseLayout
+  title="隐私与数据说明"
+  description="说明机场搜索2027 作为纯静态站点在浏览器本地存储、搜索查询及第三方外链方面的隐私边界。"
+  canonicalPath="/privacy/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+  <section class="ss27-section">
+    <div class="ss27-container-narrow ss27-prose">
+      <h1>隐私与数据说明</h1>
+      <h2>一、零账户纯静态架构</h2>
+      <p>整站仅由构建期产出的静态文档组成，不开设登录注册窗口，也不会索取手机号、实名证件、账单卡号或任何私人订阅串。</p>
+      <h2>二、浏览器本地运算边界</h2>
+      <p>检索框联想、流量单价折算器、品牌并排表以及全文索引查询全都在访客终端内部执行，输入词与筛选条件不会被回传至本站服务器。</p>
+      <h2>三、跳转外部站点后的规则</h2>
+      <p>离开本站前往服务商页面或 Telegram 对话窗后，数据处理转由对应第三方独立负责。请核验地址栏域名拼写，避免将个人订阅串泄露在公开网页或群聊截图中。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FaqList from '@/components/FaqList.astro';
+import { faqsBundle, getExactFaqStats, allBrands, allGuides, publishedArticles } from '@/lib/data';
+
+const stats = getExactFaqStats();
+---
+<BaseLayout
+  title="常见问题解答中心"
+  description="集中解答关于机场搜索2027 排序口径、单 GB 成本计算、套餐重置规则、优惠码核验与协议兼容性的常见问题。"
+  canonicalPath="/faq/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '常见问题' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container-narrow">
+      <h1>常见问题解答中心</h1>
+      <p class="ss27-section-note" style="margin-bottom:18px;">
+        全站当前共维护 {stats.totalUnique} 条去重独立问答：首页 {stats.homeFaqCount} 条、本页 {stats.faqCenterCount} 条、{allBrands.length} 家品牌档案 {stats.brandFaqCount} 条、{allGuides.length} 篇基础参考手册 {stats.guideFaqCount} 条、{publishedArticles.length} 篇正式文章 {stats.articleFaqCount} 条。
+      </p>
+
+      <h2>计费、数据口径与站点使用（{stats.faqCenterCount} 条）</h2>
+      <FaqList items={faqsBundle.faqCenter} heading="FAQ 中心核心问答" includeSchema={true} openFirst={true} />
+
+      <div class="ss27-note-box" style="margin-top:26px;">
+        <strong>查看各品牌与教程专属问答：</strong>
+        请前往 <a href="/brands/">品牌档案目录</a> 点击具体品牌页（每家含 10 条专属 FAQ），或浏览 <a href="/guides/">客户端教程</a> 与 <a href="/troubleshooting/">故障排查目录</a>。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FaqList from '@/components/FaqList.astro';
+import { SITE } from '@/data/site';
+import { publishedArticles, getBrandBySlug } from '@/lib/data';
+
+export function getStaticPaths() {
+  return publishedArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const brand = article.brandSlug ? getBrandBySlug(article.brandSlug) : undefined;
+const pagePath = `/articles/${article.slug}/`;
+const idx = publishedArticles.findIndex((a) => a.id === article.id);
+const prevArt = idx > 0 ? publishedArticles[idx - 1] : undefined;
+const nextArt = idx < publishedArticles.length - 1 ? publishedArticles[idx + 1] : undefined;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.h1,
+  description: article.description,
+  url: `${SITE.domain}${pagePath}`,
+  image: `${SITE.domain}/og-default.png`,
+  inLanguage: SITE.language,
+  datePublished: article.datePublished,
+  dateModified: article.dateModified,
+  keywords: article.mainKeyword,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.domain}/logo.svg`
+    }
+  }
+};
+---
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  canonicalPath={pagePath}
+  ogType="article"
+  datePublished={article.datePublished}
+  dateModified={article.dateModified}
+  jsonLd={articleSchema}
+>
+  <Breadcrumb
+    items={[
+      { label: '首页', href: '/' },
+      { label: '知识与排障', href: '/articles/' },
+      { label: article.h1 }
+    ]}
+  />
+
+  <div class="ss27-container">
+    <div class="ss27-reader-grid">
+      <aside class="ss27-toc" aria-label="文章目录">
+        <h2 class="ss27-toc-title">本篇目录</h2>
+        <ul>
+          {article.sections.map((s) => (
+            <li><a href={`#${s.id}`}>{s.heading}</a></li>
+          ))}
+          <li><a href="#article-faq">常见问题（10 条）</a></li>
+        </ul>
+      </aside>
+
+      <article class="ss27-prose" style="min-width:0;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span class="ss27-tag">篇号 #{String(article.id).padStart(3, '0')}</span>
+          <span class="ss27-tag">发布于 {article.datePublished}</span>
+          {brand && <span class="ss27-tag ss27-tag-jade">顺位 #{brand.rank} · {brand.name}</span>}
+        </div>
+
+        <h1>{article.h1}</h1>
+
+        <div class="ss27-answer-box">
+          <div class="ss27-answer-label">核心要点速答</div>
+          <p style="margin:0;">{article.answerFirst}</p>
+        </div>
+
+        {article.sections.map((s) => (
+          <section id={s.id} style="margin-bottom:24px;">
+            <h2>{s.heading}</h2>
+            {s.paragraphs.map((p) => <p>{p}</p>)}
+            {s.bullets && (
+              <ul>
+                {s.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+            {s.table && (
+              <div class="ss27-table-wrap" style="margin-block:14px;">
+                <table class="ss27-table">
+                  <thead>
+                    <tr>
+                      {s.table.headers.map((h) => <th scope="col">{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, ci) => (
+                          <td class={ci === 0 ? 'ss27-brand-name-cell' : 'ss27-table-cell-wrap'}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        ))}
+
+        {article.internalLinks.length > 0 && (
+          <div class="ss27-note-box" style="margin-top:24px;">
+            <strong>延伸查阅：</strong>
+            {article.internalLinks.map((lnk, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={lnk.href}>{lnk.label}</a>
+              </>
+            ))}
+          </div>
+        )}
+
+        <section id="article-faq" style="margin-top:28px;">
+          <h2>常见问题（10 条）</h2>
+          <FaqList items={article.faqs} heading={`${article.h1} 常见问题`} includeSchema={true} openFirst={true} />
+        </section>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:28px; padding-top:18px; border-top:1px solid var(--ss27-line);">
+          <div>
+            {prevArt ? (
+              <a class="ss27-btn ss27-btn-sm" href={`/articles/${prevArt.slug}/`}>← 上一篇：#{prevArt.id}</a>
+            ) : (
+              <a class="ss27-btn ss27-btn-sm" href="/articles/">← 返回文章目录</a>
+            )}
+          </div>
+          {brand && <a class="ss27-btn ss27-btn-sm" href={`/brands/${brand.slug}/`}>查看 {brand.name} 档案</a>}
+          <div>
+            {nextArt ? (
+              <a class="ss27-btn ss27-btn-sm" href={`/articles/${nextArt.slug}/`}>下一篇：#{nextArt.id} →</a>
+            ) : (
+              <a class="ss27-btn ss27-btn-sm" href="/articles/">浏览全部目录 →</a>
+            )}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

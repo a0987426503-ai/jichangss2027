@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import { SITE } from '@/data/site';
+---
+<BaseLayout
+  title="排序与数据方法论"
+  description="说明机场搜索2027 的榜单顺位锁定规则、单 GB 参考成本计算公式、字段标注边界与来源周期口径。"
+  canonicalPath="/methodology/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '方法论' }]} />
+  <section class="ss27-section">
+    <div class="ss27-container-narrow ss27-prose">
+      <h1>排序与数据方法论</h1>
+      <div class="ss27-answer-box">
+        <div class="ss27-answer-label">透明法则</div>
+        <p style="margin:0;">业务预设顺位与客观资费折算两套口径各自独立陈列；缺乏独立证据的动态指标直接明示边界。</p>
+      </div>
+      <h2>一、综合目录位次如何产生</h2>
+      <ul>
+        <li>位次 1–3：环球梯、大佬云、云界线依据既定业务约定锁定。</li>
+        <li>位次 4–6：榴莲云、神行加速、闪电鼠于建站初始阶段经加密随机一次性排定，写入站内独立锁定清单永久固化。</li>
+        <li>位次 7–9：闪跃、极连云、光速云依据既定业务约定锁定。</li>
+        <li>位次 10–20：余下十一家核心对象经加密随机一次性排定并固化，多次刷新或重编产物均保持原序。</li>
+      </ul>
+      <h2>二、单位流量折算式</h2>
+      <ul>
+        <li><strong>单月账单重发：</strong>单月报价 ÷ 单月标称容量。</li>
+        <li><strong>全年账单按月重发：</strong>年付总额 ÷（每月容量 × 12）。</li>
+        <li><strong>全年共享池与长期买断：</strong>一次性总额 ÷ 标称总容量。</li>
+      </ul>
+      <h2>三、记录时间与缺失栏标注</h2>
+      <p>
+        资费样本截点为 <strong>{SITE.planReferencePeriod}</strong>，本库建档校验日为 <strong>{SITE.dataSnapshotDate}</strong>。未经本站留档抓包或统一环境采样的速率、抖动、流媒体项均标作<strong>未独立测试</strong>；外部文档未明示的退款条款或设备上限均标作<strong>未公开</strong>。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import '@/styles/components.css';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { SITE } from '@/data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  datePublished?: string;
+  dateModified?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  jsonLd,
+  datePublished,
+  dateModified
+} = Astro.props;
+
+const pathname = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`;
+const canonicalUrl = `${SITE.domain}${normalizedPath}`;
+const ogImageUrl = `${SITE.domain}/og-default.png`;
+const fullTitle = title.includes(SITE.name) ? title : `${title} — ${SITE.name}`;
+
+const defaultSchemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}#website`,
+    url: SITE.url,
+    name: SITE.name,
+    inLanguage: SITE.language,
+    description: SITE.description,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.domain}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string'
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE.url}#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.domain}/logo.svg`,
+    sameAs: [SITE.telegramUrl]
+  }
+];
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...defaultSchemas, ...extraSchemas];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#192A56" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={ogImageUrl} />
+    {datePublished && <meta property="article:published_time" content={datePublished} />}
+    {dateModified && <meta property="article:modified_time" content={dateModified} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="ss27-skip-link" href="#main-content">跳至主要内容</a>
+    <SiteHeader currentPath={normalizedPath} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script is:inline>
+      // Safe copy button handler with fallback (never fakes success on rejection)
+      document.addEventListener('click', async (ev) => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-text]') : null;
+        if (!btn) return;
+        const text = btn.getAttribute('data-copy-text') || '';
+        if (!text) return;
+        const orig = btn.textContent || '复制';
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (!ok) throw new Error('copy command failed');
+          }
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch {
+          btn.textContent = '请手动复制';
+          setTimeout(() => { btn.textContent = orig; }, 2200);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,699 @@
+[
+  {
+    "slug": "huanqiuti",
+    "name": "环球梯",
+    "rank": 1,
+    "rankRule": "fixed_rank_1",
+    "officialUrl": null,
+    "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0",
+    "inviteCode": "j5VBUvw0",
+    "couponCode": "HQ66",
+    "lineType": "IEPL 物理专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "本卡汇集 环球梯 在站内目录（顺位 #1）的公开参数：现有 10 档样本，涵盖 月付起点 ¥19/110GB、年付档 ¥96、买断起点 ¥39/30GB。协议栏标示 VLESS，路径描述为 IEPL 物理专线。下单前建议结合自身宽带环境先看短周期条款，页面不替运营方作速率或退款担保。",
+    "positioning": "顺位 #1｜共收 10 项资费记录，月付起点 ¥19/110GB、年付档 ¥96、买断起点 ¥39/30GB。",
+    "highlights": [
+      "套餐周期结构完整，同时提供月付、年付学生档及不限时流量包",
+      "归档资料提供优惠码 HQ66，结账前可核对当前是否可用",
+      "低月付入门 ¥19/110GB 与年付折合 ¥8.00/月覆盖轻中重度需求"
+    ],
+    "considerations": [
+      "未公开独立无参主域名，本站仅记录原始带参推广入口",
+      "本站尚未完成独立晚高峰测速与流媒体解锁验证"
+    ],
+    "suitableFor": [
+      "希望月付与不限时包灵活搭配的用户",
+      "月均流量在 60GB 至 1200GB 区间的常规用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "dalaoyun",
+    "name": "大佬云",
+    "rank": 2,
+    "rankRule": "fixed_rank_2",
+    "officialUrl": null,
+    "affiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+    "inviteCode": "Iz1GlCVa",
+    "couponCode": "dly88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "围绕 大佬云 建档时共摘录 7 条计费样本：月付起点 ¥19.99/100GB、年付档 ¥96、买断起点 ¥99/78GB。外部标签显示线路属 IEPL / IPLC 专线，协议字段含 VLESS。由于本站尚未开展统一环境抓包采样，涉及速度、丢包和流媒体可用性仍待读者自行核验。",
+    "positioning": "大佬云（顺位 #2）录得 7 个档位，主打 VLESS 标注。",
+    "highlights": [
+      "提供 7 档阶梯式套餐，覆盖月付、年付和 78GB/160GB 买断包",
+      "归档资料标注优惠码 dly88，可于下单前测试有效状态",
+      "月付中档 300GB 与 600GB 选项方便按需升级"
+    ],
+    "considerations": [
+      "独立无参官方主域未另行核实，仅保存原始推广链接",
+      "实测延迟、丢包及售后细则尚未经本站独立检验"
+    ],
+    "suitableFor": [
+      "偏好月付与买断备用并行选择的用户",
+      "需要 100GB 至 600GB 月度配额的日常使用者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "yunjiexian",
+    "name": "云界线",
+    "rank": 3,
+    "rankRule": "fixed_rank_3",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+    "inviteCode": "6Y9vSMcc",
+    "couponCode": "yjx888",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "云界线 当前位于总目录第 3 格，账面资费共 2 行（月付起点 ¥22/150GB、年付档 ¥96、暂缺买断栏）。公开资料注明路径属性为 IEPL 专线、协议为 VLESS。所有优惠字样、重置周期与实付金额均须以后台结账屏最终数值为准。",
+    "positioning": "站内 顺位 #3，录有 2 档结构，支持按月入场。",
+    "highlights": [
+      "套餐结构极简，仅保留月付 150GB 与年付 60GB/月两档参考项",
+      "单 GB 月付参考成本约为 ¥0.147/GB，便于横向比价",
+      "归档优惠码 yjx888 可在结账环节核实适用范围"
+    ],
+    "considerations": [
+      "未列出一次性不限时流量包与超大流量高档位",
+      "独立无参官网及节点测速记录尚未公开验证"
+    ],
+    "suitableFor": [
+      "不喜欢复杂档位、只需常规 150GB 月付的用户",
+      "关注低决策成本年付轻量配额的用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "liulianyun",
+    "name": "榴莲云",
+    "rank": 4,
+    "rankRule": "persisted_random_4_to_6",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+    "inviteCode": "MsZP3u7G",
+    "couponCode": "ll88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "在总表第 4 位呈现的 榴莲云 现有 5 组参考价位，明细如下：月付起点 ¥24/140GB、年付档 ¥96、暂缺买断栏。其公开说明提及 IEPL / IPLC 专线 与 VLESS 组合；若您看重并发上限或退款门槛，请在注册后细阅服务商原版协议。",
+    "positioning": "顺位 #4 档案卡 · 5 档计费样本 · 含码 ll88。",
+    "highlights": [
+      "月付最高延伸至 750GB（¥100），单位流量参考成本 ¥0.133/GB",
+      "包含 ¥96/年付 60GB/月档位便于对比轻量长期预算",
+      "提供参考优惠码 ll88，下单前可验证当期活动"
+    ],
+    "considerations": [
+      "无一次性不限时流量包归档记录",
+      "缺少独立官网主域与第三方实测速率报告"
+    ],
+    "suitableFor": [
+      "中高频月度流量消耗且希望档位平滑递进的用户",
+      "关注 400GB–750GB 区间单价的读者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "shenxingjiasu",
+    "name": "神行加速",
+    "rank": 5,
+    "rankRule": "persisted_random_4_to_6",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+    "inviteCode": "6tQ7zHUc",
+    "couponCode": "sx0077",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "本卡汇集 神行加速 在站内目录（顺位 #5）的公开参数：现有 4 档样本，涵盖 月付起点 ¥23/120GB、年付档 ¥96、暂缺买断栏。协议栏标示 VLESS，路径描述为 IEPL / IPLC 专线。下单前建议结合自身宽带环境先看短周期条款，页面不替运营方作速率或退款担保。",
+    "positioning": "顺位 #5｜共收 4 项资费记录，月付起点 ¥23/120GB、年付档 ¥96、暂缺买断栏。",
+    "highlights": [
+      "三档月付由 120GB 覆盖至 520GB，每 GB 单价随档位递减",
+      "附带年付特惠 60GB/月选项，折合 ¥8.00/月",
+      "归档参考优惠码 sx0077 方便核验当期折扣"
+    ],
+    "considerations": [
+      "未记录一次性不限时买断流量包选项",
+      "公开资料未包含独立测速数据与明确退款周期"
+    ],
+    "suitableFor": [
+      "月均流量需求在 120GB 至 520GB 之间的用户",
+      "偏好传统按月重置计费方式的使用者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "shandianshu",
+    "name": "闪电鼠",
+    "rank": 6,
+    "rankRule": "persisted_random_4_to_6",
+    "officialUrl": null,
+    "affiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=iDcKeUkn",
+    "inviteCode": "iDcKeUkn",
+    "couponCode": "sds88",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "围绕 闪电鼠 建档时共摘录 4 条计费样本：月付起点 ¥22/120GB、年付档 ¥96、暂缺买断栏。外部标签显示线路属 IEPL / IPLC 专线，协议字段含 VLESS。由于本站尚未开展统一环境抓包采样，涉及速度、丢包和流媒体可用性仍待读者自行核验。",
+    "positioning": "闪电鼠（顺位 #6）录得 4 个档位，主打 VLESS 标注。",
+    "highlights": [
+      "月付 120GB 起步参考价 ¥22，250GB/500GB 梯度清晰",
+      "雷霆版 500GB 折合参考单价 ¥0.140/GB",
+      "归档参考优惠码 sds88 便于结账时核验"
+    ],
+    "considerations": [
+      "按最新统一规则已不再处于旧版第一顺位，请勿混淆历史资料",
+      "未列出不限时流量包与独立测速数据"
+    ],
+    "suitableFor": [
+      "希望比较 120GB–500GB 月付专线选项的用户",
+      "重视清晰阶梯定价的常规用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "shanyue",
+    "name": "闪跃",
+    "rank": 7,
+    "rankRule": "fixed_rank_7",
+    "officialUrl": null,
+    "affiliateUrl": "https://pps123.flashleapaff.com/#/?code=bXTk7wDp",
+    "inviteCode": "bXTk7wDp",
+    "couponCode": "shanyue",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "闪跃 当前位于总目录第 7 格，账面资费共 6 行（月付起点 ¥8/5GB、年付档 ¥96、暂缺买断栏）。公开资料注明路径属性为 IEPL 专线、协议为 VLESS。所有优惠字样、重置周期与实付金额均须以后台结账屏最终数值为准。",
+    "positioning": "站内 顺位 #7，录有 6 档结构，支持按月入场。",
+    "highlights": [
+      "同时拥有 ¥8/5GB 极低月付保活档与 ¥134/全年 1TB 弹性总量档",
+      "按全年 1024GB 折算，跃迁档单位参考成本约为 ¥0.131/GB",
+      "保留参考优惠码 shanyue 供下单核对"
+    ],
+    "considerations": [
+      "年度总量包并非按月重置，适合流量峰谷不均的使用者",
+      "无公开独立测速成绩与明确退款条款"
+    ],
+    "suitableFor": [
+      "仅需极低月流量保活的轻度备用用户",
+      "月度用量波动较大、偏好全年流量池的用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "jilianyun",
+    "name": "极连云",
+    "rank": 8,
+    "rankRule": "fixed_rank_8",
+    "officialUrl": null,
+    "affiliateUrl": "https://vipmjj01.jlyvipaff.com/#/?code=jwCMOvQO",
+    "inviteCode": "jwCMOvQO",
+    "couponCode": "JLY888",
+    "lineType": "IPLC / IEPL 专线",
+    "protocols": [
+      "Trojan",
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "在总表第 8 位呈现的 极连云 现有 3 组参考价位，明细如下：月付起点 ¥9.9/60GB、暂缺年付栏、暂缺买断栏。其公开说明提及 IPLC / IEPL 专线 与 Trojan / VLESS 组合；若您看重并发上限或退款门槛，请在注册后细阅服务商原版协议。",
+    "positioning": "顺位 #8 档案卡 · 3 档计费样本 · 含码 JLY888。",
+    "highlights": [
+      "月付门槛 ¥9.9/60GB，属于归档名单中较低的月付入口",
+      "同时标注 Trojan 与 VLESS 协议，便于兼容更多客户端内核",
+      "归档参考优惠码 JLY888 可于购买前核实"
+    ],
+    "considerations": [
+      "归档未列出 200GB 以上月付档、年付档或不限时包",
+      "实际速度、设备并发限制及退款细则尚未独立验证"
+    ],
+    "suitableFor": [
+      "预算敏感、月流量在 60GB–200GB 范围内的用户",
+      "需要兼顾 Trojan 与 VLESS 协议兼容性的客户端用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "guangsuyun",
+    "name": "光速云",
+    "rank": 9,
+    "rankRule": "fixed_rank_9",
+    "officialUrl": "https://gscloud.icu/",
+    "affiliateUrl": "https://qscvd.guangzssytt.buzz/#/?code=E0h6nk90",
+    "inviteCode": "E0h6nk90",
+    "couponCode": "AMM",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "本卡汇集 光速云 在站内目录（顺位 #9）的公开参数：现有 3 档样本，涵盖 月付起点 ¥18/100GB、年付档 ¥96、暂缺买断栏。协议栏标示 VLESS，路径描述为 IEPL / IPLC 专线。下单前建议结合自身宽带环境先看短周期条款，页面不替运营方作速率或退款担保。",
+    "positioning": "顺位 #9｜共收 3 项资费记录，月付起点 ¥18/100GB、年付档 ¥96、暂缺买断栏。",
+    "highlights": [
+      "20 家核心品牌中唯一独立记录无参主域（gscloud.icu）的品牌",
+      "进阶月付 200GB（¥28）折合参考单价 ¥0.140/GB",
+      "保留参考优惠码 AMM 供结账前验证"
+    ],
+    "considerations": [
+      "未提供 200GB 以上大流量月付或不限时流量包记录",
+      "站点尚未对节点延迟与解锁情况进行独立实测"
+    ],
+    "suitableFor": [
+      "关注独立官网记录与轻量/中档月付的用户",
+      "需要 100GB–200GB 常规配额的读者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "kexinyun",
+    "name": "可信云",
+    "rank": 10,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://everett7623.kosingaff.com/#/?code=sFKkfEYs",
+    "inviteCode": "sFKkfEYs",
+    "couponCode": "kxy80",
+    "lineType": "IPLC / IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "围绕 可信云 建档时共摘录 2 条计费样本：月付起点 ¥25/150GB、年付档 ¥96、暂缺买断栏。外部标签显示线路属 IPLC / IEPL 专线，协议字段含 VLESS。由于本站尚未开展统一环境抓包采样，涉及速度、丢包和流媒体可用性仍待读者自行核验。",
+    "positioning": "可信云（顺位 #10）录得 2 个档位，主打 VLESS 标注。",
+    "highlights": [
+      "两档结构清晰明了，直接对应常规月付与轻量年付",
+      "基础月付 150GB 参考单位成本约为 ¥0.167/GB",
+      "归档保留参考优惠码 kxy80 供下单时测试"
+    ],
+    "considerations": [
+      "未列出高流量月付梯度或不限时买断流量包",
+      "缺乏公开测速、并发限制及退款条款信息"
+    ],
+    "suitableFor": [
+      "需求简单、无需大流量高档位的常规用户",
+      "关注基础 150GB 月付的比价读者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "bianyuanjiedian",
+    "name": "边缘节点",
+    "rank": 11,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=mLLL6h6F",
+    "inviteCode": "mLLL6h6F",
+    "couponCode": "xk808",
+    "lineType": "IPLC / VLESS 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "边缘节点 当前位于总目录第 11 格，账面资费共 2 行（月付起点 ¥22/120GB、年付档 ¥98、暂缺买断栏）。公开资料注明路径属性为 IPLC / VLESS 专线、协议为 VLESS。所有优惠字样、重置周期与实付金额均须以后台结账屏最终数值为准。",
+    "positioning": "站内 顺位 #11，录有 2 档结构，支持按月入场。",
+    "highlights": [
+      "保留月付与年付双基础选项，便于低复杂度对比",
+      "归档参考优惠码 xk808 可在下单前确认适用性"
+    ],
+    "considerations": [
+      "年付每月 45GB 配额低于同价位常见的 60GB 水平",
+      "未提供大流量月付梯度或不限时买断流量包"
+    ],
+    "suitableFor": [
+      "月均流量在 45GB–120GB 的轻度常规用户",
+      "关注基础 VLESS 专线选项的比价访客"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "feiv",
+    "name": "飞V",
+    "rank": 12,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+    "inviteCode": "gpjPGyNB",
+    "couponCode": null,
+    "lineType": "IEPL / BGP 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "在总表第 12 位呈现的 飞V 现有 4 组参考价位，明细如下：月付起点 ¥25/150GB、暂缺年付栏、买断起点 ¥189/130GB。其公开说明提及 IEPL / BGP 专线 与 VLESS 组合；若您看重并发上限或退款门槛，请在注册后细阅服务商原版协议。",
+    "positioning": "顺位 #12 档案卡 · 4 档计费样本 · 无公开折扣码。",
+    "highlights": [
+      "进阶 380GB（¥50）折合参考单价 ¥0.132/GB，处于中大流量优势区间",
+      "最高提供 800GB 月付档，另有 130GB 买断包可选"
+    ],
+    "considerations": [
+      "当前归档资料无年付特惠小包且暂无公开优惠码",
+      "未公开独立官网与第三方实测测速数据"
+    ],
+    "suitableFor": [
+      "月均消耗 300GB–800GB 的中重度用户",
+      "偏好按月续费或大额度买断备用的用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "guangnianti",
+    "name": "光年梯",
+    "rank": 13,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=bB9oEFva",
+    "inviteCode": "bB9oEFva",
+    "couponCode": "GNT80",
+    "lineType": "IEPL 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "本卡汇集 光年梯 在站内目录（顺位 #13）的公开参数：现有 3 档样本，涵盖 月付起点 ¥18/110GB、年付档 ¥89、暂缺买断栏。协议栏标示 VLESS，路径描述为 IEPL 专线。下单前建议结合自身宽带环境先看短周期条款，页面不替运营方作速率或退款担保。",
+    "positioning": "顺位 #13｜共收 3 项资费记录，月付起点 ¥18/110GB、年付档 ¥89、暂缺买断栏。",
+    "highlights": [
+      "年付 50GB/月参考总价 ¥89，属于入门较低总价档位",
+      "入门月付 110GB 参考价 ¥18，单位成本约 ¥0.164/GB",
+      "附有归档参考优惠码 GNT80 可核验折扣"
+    ],
+    "considerations": [
+      "缺少 220GB 以上高流量月付及不限时流量包选项",
+      "公开资料未含独立实测数据与退款政策详情"
+    ],
+    "suitableFor": [
+      "寻求百元内年付轻量方案的用户",
+      "日常流量不超过 220GB 的轻中度用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "tiziyun",
+    "name": "梯子云",
+    "rank": 14,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+    "inviteCode": "Sp0UiVhB",
+    "couponCode": null,
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "围绕 梯子云 建档时共摘录 4 条计费样本：月付起点 ¥25/125GB、年付档 ¥89、买断起点 ¥169/120GB。外部标签显示线路属 IEPL / IPLC 专线，协议字段含 VLESS。由于本站尚未开展统一环境抓包采样，涉及速度、丢包和流媒体可用性仍待读者自行核验。",
+    "positioning": "梯子云（顺位 #14）录得 4 个档位，主打 VLESS 标注。",
+    "highlights": [
+      "覆盖月付、年付和一次性不限时买断 120GB 三种计费模式",
+      "年付保活档 60GB/月参考总价 ¥89，折合约 ¥7.42/月",
+      "买断包适合作为低频备用线路留存"
+    ],
+    "considerations": [
+      "当前归档资料暂无公开可用优惠码",
+      "未公开独立无参主域与独立测速结果"
+    ],
+    "suitableFor": [
+      "需要同时备选年付保活与不限时包的用户",
+      "中等月度用量（125GB–350GB）使用者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "sujie",
+    "name": "速界",
+    "rank": 15,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=kcoensXG",
+    "inviteCode": "kcoensXG",
+    "couponCode": "sujie888",
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "速界 当前位于总目录第 15 格，账面资费共 2 行（月付起点 ¥25/150GB、年付档 ¥90、暂缺买断栏）。公开资料注明路径属性为 IEPL / IPLC 专线、协议为 VLESS。所有优惠字样、重置周期与实付金额均须以后台结账屏最终数值为准。",
+    "positioning": "站内 顺位 #15，录有 2 档结构，支持按月入场。",
+    "highlights": [
+      "年付 70GB/月仅 ¥90，在 20 家归档年付中单位流量参考单价极具竞争力（¥0.107/GB）",
+      "附有参考优惠码 sujie888 方便核验当期活动"
+    ],
+    "considerations": [
+      "未列出 150GB 以上高流量月付档或不限时包",
+      "公开测速、并发设备数与退款政策尚未验证"
+    ],
+    "suitableFor": [
+      "注重年付每 GB 成本且每月约需 70GB 的用户",
+      "喜欢精简套餐结构的轻中度读者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "lingdongyun",
+    "name": "灵动云",
+    "rank": 16,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+    "inviteCode": "RpGCuoDH",
+    "couponCode": null,
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "在总表第 16 位呈现的 灵动云 现有 4 组参考价位，明细如下：月付起点 ¥20/100GB、年付档 ¥99、买断起点 ¥199/150GB。其公开说明提及 IEPL / IPLC 专线 与 VLESS / Trojan 组合；若您看重并发上限或退款门槛，请在注册后细阅服务商原版协议。",
+    "positioning": "顺位 #16 档案卡 · 4 档计费样本 · 无公开折扣码。",
+    "highlights": [
+      "支持 VLESS 与 Trojan 双协议，客户端选择灵活",
+      "同时提供月付、全年弹性总量包与一次性不限时 150GB 买断包"
+    ],
+    "considerations": [
+      "年付 70GB 为全年共用总量而非每月重置，选购前需留意规则差异",
+      "暂无公开可用优惠码及独立测速成绩"
+    ],
+    "suitableFor": [
+      "需要双协议兼容性与不限时备选包的读者",
+      "常规 100GB–300GB 月度用量用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "muguangjiasu",
+    "name": "暮光加速",
+    "rank": 17,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+    "inviteCode": "JSEqkYiV",
+    "couponCode": null,
+    "lineType": "IPLC / BGP 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "本卡汇集 暮光加速 在站内目录（顺位 #17）的公开参数：现有 4 档样本，涵盖 月付起点 ¥20/120GB、年付档 ¥109、买断起点 ¥219/150GB。协议栏标示 VLESS，路径描述为 IPLC / BGP 专线。下单前建议结合自身宽带环境先看短周期条款，页面不替运营方作速率或退款担保。",
+    "positioning": "顺位 #17｜共收 4 项资费记录，月付起点 ¥20/120GB、年付档 ¥109、买断起点 ¥219/150GB。",
+    "highlights": [
+      "标准月付 300GB 参考价 ¥40，折合 ¥0.133/GB",
+      "同时提供按年弹性总量包与一次性不限时流量包",
+      "月付起步 ¥20/120GB，门槛相对适中"
+    ],
+    "considerations": [
+      "年付 70GB 为全年共用总量而非每月重置，选购前须看清口径",
+      "当前归档无公开优惠码及独立实测数据"
+    ],
+    "suitableFor": [
+      "关注 300GB 中档月付单价的用户",
+      "偶发使用、需要全年弹性小流量包的用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "yinxingren",
+    "name": "隐形人",
+    "rank": 18,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+    "inviteCode": "eoNgb3g7",
+    "couponCode": null,
+    "lineType": "IEPL / IPLC 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "围绕 隐形人 建档时共摘录 4 条计费样本：月付起点 ¥24/144GB、年付档 ¥109、买断起点 ¥229/160GB。外部标签显示线路属 IEPL / IPLC 专线，协议字段含 VLESS。由于本站尚未开展统一环境抓包采样，涉及速度、丢包和流媒体可用性仍待读者自行核验。",
+    "positioning": "隐形人（顺位 #18）录得 4 个档位，主打 VLESS 标注。",
+    "highlights": [
+      "三种计费周期齐全（月付、年付、一次性买断 160GB）",
+      "黄金 360GB 月付折合参考单价 ¥0.133/GB，年付档月配额 80GB"
+    ],
+    "considerations": [
+      "暂无公开可用优惠码记录",
+      "缺少独立官网主域与实测速度数据"
+    ],
+    "suitableFor": [
+      "希望在单家品牌内切换月付/年付/买断包的用户",
+      "月流量需求在 144GB–360GB 的常规使用者"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "langwang",
+    "name": "浪网",
+    "rank": 19,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+    "inviteCode": "eX0eW9FH",
+    "couponCode": null,
+    "lineType": "BGP 多线 / 专线出口",
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "浪网 当前位于总目录第 19 格，账面资费共 4 行（月付起点 ¥30/150GB、年付档 ¥119、买断起点 ¥239/180GB）。公开资料注明路径属性为 BGP 多线 / 专线出口、协议为 VLESS / Trojan。所有优惠字样、重置周期与实付金额均须以后台结账屏最终数值为准。",
+    "positioning": "站内 顺位 #19，录有 4 档结构，支持按月入场。",
+    "highlights": [
+      "同时标注 VLESS 与 Trojan 双协议，客户端兼容性范围较宽",
+      "年付标准档每月 80GB（全年 960GB），比常见 60GB 年付更宽松",
+      "兼具一次性不限时 180GB 买断选择"
+    ],
+    "considerations": [
+      "月付入门价格（¥30/150GB）高于同名单部分入门品牌，且暂无公开优惠码",
+      "未公开独立测速报告与售后细则"
+    ],
+    "suitableFor": [
+      "偏好多协议支持与每月 80GB 年付余量的用户",
+      "愿意为更大买断包（180GB）支付较高预算的用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  },
+  {
+    "slug": "kuaili",
+    "name": "快狸",
+    "rank": 20,
+    "rankRule": "persisted_random_10_to_20",
+    "officialUrl": null,
+    "affiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F",
+    "inviteCode": "e0cAmK7F",
+    "couponCode": "kl888",
+    "lineType": "IPLC / 专线",
+    "protocols": [
+      "VLESS"
+    ],
+    "speedTestStatus": "未独立测试",
+    "streamingStatus": "未独立测试",
+    "refundPolicyStatus": "未公开",
+    "deviceLimitStatus": "未公开",
+    "summary": "在总表第 20 位呈现的 快狸 现有 1 组参考价位，明细如下：暂缺月付栏、年付档 ¥120、暂缺买断栏。其公开说明提及 IPLC / 专线 与 VLESS 组合；若您看重并发上限或退款门槛，请在注册后细阅服务商原版协议。",
+    "positioning": "顺位 #20 档案卡 · 1 档计费样本 · 含码 kl888。",
+    "highlights": [
+      "归档提供参考优惠码 kl888，购买前可核对当期是否有效",
+      "年付方案面向低频轻量且不想每月续费的用户"
+    ],
+    "considerations": [
+      "归档资料仅含 1 档年付且未提供月付试用梯度",
+      "流量范围 30–50GB/月存在波动区间，按 30GB 下限折算单价偏高"
+    ],
+    "suitableFor": [
+      "只考虑轻量年付并能接受先核对具体流量的读者",
+      "希望保留小额度备用年付入口的用户"
+    ],
+    "lastVerifiedAt": "2026-12-20",
+    "sourcePeriod": "2026-12"
+  }
+]

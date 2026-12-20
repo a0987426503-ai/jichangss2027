@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import {
+  allBrands,
+  getPlansByBrand,
+  getLowestMonthlyPlan,
+  getLowestAnnualPlan,
+  formatPrice
+} from '@/lib/data';
+---
+<BaseLayout
+  title="20 家核心品牌档案目录"
+  description="按统一字段索引 20 家核心机场品牌档案，涵盖线路标注、协议支持、归档参考套餐数量、最低参考门槛与优惠码记录。"
+  canonicalPath="/brands/"
+>
+  <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '品牌档案' }]} />
+
+  <section class="ss27-section">
+    <div class="ss27-container">
+      <h1>核心品牌档案目录（{allBrands.length} 家）</h1>
+      <p class="ss27-section-note" style="margin-bottom:20px;">
+        每家档案采用完全一致的字段规范，点击进入查看完整参考套餐表、优惠码、披露边界及 10 条独立问答。
+      </p>
+
+      <div class="ss27-grid-2">
+        {allBrands.map((b) => {
+          const bPlans = getPlansByBrand(b.slug);
+          const lowM = getLowestMonthlyPlan(b.slug);
+          const lowA = getLowestAnnualPlan(b.slug);
+          return (
+            <article class="ss27-catalog-card">
+              <span class="ss27-catalog-idx" data-rank={b.rank}>{String(b.rank).padStart(2, '0')}</span>
+              <div>
+                <h2 class="ss27-card-title" style="margin:0;">
+                  <a href={`/brands/${b.slug}/`}>{b.name}</a>
+                </h2>
+                <p class="ss27-card-desc" style="margin-top:6px;">{b.positioning}</p>
+                <div class="ss27-catalog-meta">
+                  <span class="ss27-tag">{b.lineType}</span>
+                  <span class="ss27-tag">{b.protocols.join(' / ')}</span>
+                  <span class="ss27-tag">{bPlans.length} 档参考</span>
+                  {b.couponCode ? (
+                    <span class="ss27-tag ss27-tag-jade">码 {b.couponCode}</span>
+                  ) : (
+                    <span class="ss27-tag">无公开码</span>
+                  )}
+                </div>
+                <div class="ss27-catalog-foot">
+                  <span class="ss27-price-val">
+                    {lowM ? `月付 ${formatPrice(lowM.priceCny)}/${lowM.quotaGb}GB` : lowA ? `年付 ${formatPrice(lowA.priceCny)}` : '详见档案'}
+                  </span>
+                  <a class="ss27-btn ss27-btn-sm" href={`/brands/${b.slug}/`}>查看档案</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
